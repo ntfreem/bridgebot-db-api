@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Restore the development fixture into an ISOLATED database and create the read-only API role.
 # Never run this against production.
-#   ./scripts/restore_fixture.sh docker   # uses docker-compose.test.yml (service kb-fixture-db)
-#   ./scripts/restore_fixture.sh native   # uses psql against $FIXTURE_ADMIN_URL (postgres superuser of a local fixture server)
+#   ./scripts/restore_fixture.sh [native] # default: psql against $FIXTURE_ADMIN_URL (superuser of a local server, see scripts/native/fixture_db.sh)
+#   ./scripts/restore_fixture.sh docker   # optional: docker-compose.test.yml (service kb-fixture-db)
 # Requires KB_FIXTURE_DIR (folder holding test_fixture.sql and fixture_checks.sql).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-MODE=${1:-docker}
+MODE=${1:-native}
 : "${KB_FIXTURE_DIR:?set KB_FIXTURE_DIR}"
 RO_PW=${FIXTURE_RO_PASSWORD:-fixture-ro-local-only}
 mkdir -p reports/logs

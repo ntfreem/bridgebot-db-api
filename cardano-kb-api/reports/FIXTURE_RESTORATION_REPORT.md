@@ -67,3 +67,9 @@ FIXTURE_ADMIN_URL=postgresql://postgres:<pw>@127.0.0.1:55433/kbfixture ./scripts
 ```
 `scripts/restore_fixture.sh native` was executed end-to-end into a scratch database (`kbfixture_restoretest`, dropped afterwards):
 restore, checks and counts succeeded. The `docker` mode was **not executed** (no Docker).
+
+**Rebuilt from scratch (round 2, native route primary).** A pod restart removed every system package and the fixture database. The
+documented native route then rebuilt everything: `sudo FIXTURE_ADMIN_PASSWORD=*** ./scripts/native/fixture_db.sh` (rc=0, 29 s — same
+versions: PostgreSQL 18.7, pg_search 0.27.0, pgvector 0.8.7) followed by `./scripts/restore_fixture.sh native` (rc=0, 1.4 s). All checks
+above were reproduced (207 / 206 / 2,715 / 2,715, 0 orphans, 0 stale), the BM25 index was again created with the production options,
+and the 49 tests passed against it (`reports/logs/native_route_verification.txt`, `reports/logs/checks_output.log`).

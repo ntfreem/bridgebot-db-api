@@ -1,0 +1,28 @@
+# systemd unit for the native deployment (optional). Install:
+#   sudo cp deploy/cardano-kb-api.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now cardano-kb-api
+# Assumes the repository at /opt/cardano-kb-api, installed with scripts/native/install.sh, config in /etc/cardano-kb-api/env.
+[Unit]
+Description=cardano-kb-api (read-only Cardano knowledge API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=kbapi
+Group=kbapi
+WorkingDirectory=/opt/cardano-kb-api
+EnvironmentFile=/etc/cardano-kb-api/env
+ExecStart=/opt/cardano-kb-api/.venv/bin/uvicorn app.main:app --host ${KB_API_HOST} --port ${KB_API_PORT} --proxy-headers --timeout-graceful-shutdown 20 --no-server-header
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=25
+KillSignal=SIGTERM
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/cardano-kb-api
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

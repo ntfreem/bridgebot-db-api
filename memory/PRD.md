@@ -26,8 +26,10 @@ tests; mandatory reports.
 - Docs/reports: README, docs/API_GUIDE.md, docs/DEPLOYMENT.md, docs/openapi.json, reports/IMPLEMENTATION_REPORT.md, FIXTURE_RESTORATION_REPORT.md,
   RETRIEVAL_VERIFICATION_REPORT.md, ENDPOINT_VERIFICATION_REPORT.md, CAPABILITY_COVERAGE_REPORT.md, API_CAPABILITY_REGISTRY.json, API_CAPABILITY_COVERAGE.csv
 
+- Round 2 (2026-12-15): native route made primary — scripts/native/{install,run,test,fixture_db}.sh, deploy/cardano-kb-api.service; verified from scratch (fixture DB rebuild, clean venv install, run, 49 tests); Docker optional
+
 ## Backlog
-- P0 (before production): approve/run sql/read_only_role.sql on production; TLS/private network to ParadeDB; Docker build on a Docker host; issue production keys
+- P0 (before production): approve/run sql/read_only_role.sql on production; TLS/private network to ParadeDB; issue production keys (Docker build optional)
 - P1: shared (gateway/Redis) rate limiting for multi-replica; measure embedder memory under load; CI pipeline running docker-compose.test.yml
 - P2: schema-level restricted-data marker (with BridgeBot owners); keyset cursors for all sort orders; validated relevance judgments
 

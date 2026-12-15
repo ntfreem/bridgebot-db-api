@@ -1,3 +1,4 @@
+# OPTIONAL route. The primary, verified route is native: see README.md and scripts/native/.
 # Production-style deployment: the API only. It connects to the EXISTING ParadeDB database (no second database).
 # Usage: cp .env.example .env  (fill in placeholders)  &&  docker compose up -d --build
 services:

@@ -85,19 +85,26 @@ versions, passage offsets/anchors, publication/verification dates, source author
 - **Result:** 13 security tests in `tests/test_security.py` pass.
 
 ## 6. Deployment
+The **native route is primary** (round-2 requirement); Docker is optional. Evidence: `reports/logs/native_route_verification.txt`.
+
 | Item | Status |
 |---|---|
-| Docker build | **Not executed** — Docker is not available in this environment. `Dockerfile`, `docker-compose.yml`, `docker-compose.test.yml` are provided but unverified |
-| Local deployment | Running under supervisor in this pod (uvicorn, mounted at `/api` of the preview host via `backend/server.py`); fixture DB under supervisor |
+| Native build | **Verified from scratch**: `scripts/native/install.sh` on a clean copy of the repo (system Python 3.11 + `python3-venv`) — venv, pinned deps, model prefetch, rc=0 in 28.7 s |
+| Native run | **Verified**: `scripts/native/run.sh` — health 200, docs 200, 401 without key, search/stats correct, graceful SIGTERM shutdown |
+| Native tests | **Verified**: `scripts/native/test.sh` in the fresh venv — 49 passed |
+| Native dev database | **Verified from scratch** after a pod restart wiped all system packages: `scripts/native/fixture_db.sh` (29 s) + `scripts/restore_fixture.sh native` (1.4 s), all fixture checks as expected |
+| Service unit | `deploy/cardano-kb-api.service` (systemd) provided — **not exercised** (no systemd in the container) |
+| Docker build (optional) | **Not executed** — Docker is not available here. `Dockerfile`, `docker-compose.yml`, `docker-compose.test.yml` provided but unverified |
+| Preview deployment | uvicorn under supervisor, mounted at `/api` of the preview host via `backend/server.py`; fixture DB under supervisor |
 | Config | env vars `KB_*` (`.env.example`); `KB_DATABASE_URL` required |
 | DB connection | existing ParadeDB, read-only role, TLS (`KB_DB_SSL`), pool 1–10, connect 5 s, statement 5 s |
-| Embedding | fastembed 0.9.1 + ONNX model (~67 MB) cached/baked; `KB_EMBED_LOCAL_FILES_ONLY=true` in production |
-| Health/readiness | `/v1/health` 200; `/v1/ready` 200 with all checks true; 503 verified with the DB stopped, automatic recovery verified after restart (`reports/logs/db_recovery_check.txt`) |
+| Embedding | fastembed 0.9.1 + ONNX model (~67 MB) prefetched by `install.sh` (or baked into the image); `KB_EMBED_LOCAL_FILES_ONLY=true` in production |
+| Health/readiness | `/v1/health` 200; `/v1/ready` 200 with all checks true; 503 while the DB is down and automatic recovery without restart — verified twice (supervisor stop/start, and the native run started before the DB existed) |
 
 ## 7. Engineering assessment
 **Implemented and verified:** everything in §2 (44 routes), §4 and §5 on the restored fixture.
 
-**Incomplete / unverifiable here:** Docker image build and compose stacks (no Docker); TLS to the database (fixture is local);
+**Incomplete / unverifiable here:** the optional Docker image build and compose stacks (no Docker); the systemd unit (no systemd); TLS to the database (fixture is local);
 behaviour against the production database and production data volumes; memory use of the embedder under load (not measured);
 multi-replica rate limiting (in-process limiter only); the 63 excluded production entries (customer ticket solutions, tech notes) —
 isolation was verified on the 6 labelled synthetic substitutes only.
@@ -114,8 +121,8 @@ answered: `USAGE` on schema `paradedb` suffices on 0.27.0.
 **Decisions made without explicit guidance:** uploaded documents classified `kb.internal` (not covered by the access matrix); customer
 conversations also detected by `[DSC]` / `Conversation with` titles and any `zendesk*` tag (fail-closed superset of BridgeBot's rule);
 similar/related search excludes inactive entries (verified queries SRCH-11/12 did not); pgvector 0.8.7 chosen as closest to 0.8.6;
-native packages instead of the Docker image; the API is exposed in this pod under `/api` only for browsing the docs.
+native packages instead of the Docker image (and, per round 2, the native route made primary); the API is exposed in this pod under `/api` only for browsing the docs.
 
 **Remaining blockers before production:** approval and execution of `sql/read_only_role.sql` on production; TLS or private networking
-for ParadeDB (handover finding S2); a Docker build and compose run on a Docker host; issuing production API keys; a stable restricted-data
+for ParadeDB (handover finding S2); (optional) a Docker build on a Docker host; issuing production API keys; a stable restricted-data
 marker in the schema is recommended (classification relies on conventions).

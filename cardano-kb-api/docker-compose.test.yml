@@ -1,3 +1,4 @@
+# OPTIONAL route. The primary, verified route is native: see README.md and scripts/native/.
 # Development / test stack: an ISOLATED ParadeDB with the development fixture, the API, and the test runner.
 # The fixture is NOT in this repository. Point KB_FIXTURE_DIR at the authorised local copy of
 # cardano-kb-api-development-handover/test_fixture.

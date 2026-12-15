@@ -1,5 +1,8 @@
 # Deployment guide
 
+The **native** route (Python virtualenv + scripts in `scripts/native/`) is the primary, verified way to build and run the API.
+Docker is optional (section 6).
+
 The API is an independent service. It needs only the existing ParadeDB knowledge database (read-only) and the embedding model files.
 It never writes, creates or alters database objects.
 
@@ -27,35 +30,54 @@ Retrieval defaults (`KB_MIN_SIMILARITY=0.52`, `KB_SEARCH_CANDIDATES=40`, `KB_RRF
 BridgeBot changes. Keep `KB_EMBED_MODEL=BAAI/bge-small-en-v1.5` — the stored vectors were produced by this exact model (fastembed 0.9.1,
 ONNX-Q); another model makes semantic search meaningless.
 
-## 4. Docker (recommended)
+## 4. Native deployment (primary route)
+Verified end to end from scratch in the build environment: `reports/logs/native_route_verification.txt`.
+
+**Prerequisites:** Linux or macOS, Python ≥ 3.11 with `venv` (Debian/Ubuntu: `apt-get install python3-venv`), network access to the
+database. No Docker, no compiler (all dependencies ship wheels for x86-64 and arm64).
+
 ```bash
-cp .env.example .env            # fill in placeholders
-docker compose up -d --build    # builds the image (model baked in), binds 127.0.0.1:8080
+git clone <repo> /opt/cardano-kb-api && cd /opt/cardano-kb-api
+./scripts/native/install.sh                 # .venv, pinned requirements.txt (+ test deps unless SKIP_TEST_DEPS=1), model prefetch
+$EDITOR .env                                # created from .env.example on first install (mode 600)
+./scripts/native/run.sh                     # exec uvicorn app.main:app, graceful SIGTERM
 curl localhost:8080/v1/ready
 ```
-- The image bakes the model into `/models/fastembed`; production runs with `KB_EMBED_LOCAL_FILES_ONLY=true` (no outbound network).
-- Container: non-root, read-only root filesystem, no capabilities, health check on `/v1/health`, graceful SIGTERM (pool closed).
-- Put a TLS-terminating reverse proxy in front; set `KB_ROOT_PATH` if served under a prefix.
-- One uvicorn worker per container; scale with replicas. The rate limiter is per process — use a gateway limiter for global limits.
-- Memory: the embedder needs roughly 150–250 MB (estimated, not measured under load); compose sets a 1 GB limit.
+- `install.sh` variables: `PYTHON` (interpreter), `VENV` (default `.venv`), `KB_EMBED_CACHE` (model cache, default `.cache/fastembed`),
+  `SKIP_TEST_DEPS=1` for production hosts. Set the same `KB_EMBED_CACHE` in `.env` and `KB_EMBED_LOCAL_FILES_ONLY=true` so the
+  running API never downloads anything.
+- `run.sh` variables: `ENV_FILE` (default `.env`), `UVICORN_EXTRA_ARGS` (e.g. `--workers 2`; each worker loads its own model copy).
+- **As a service (systemd):** create user `kbapi`, put the configuration in `/etc/cardano-kb-api/env` (mode 600), then
+  `sudo cp deploy/cardano-kb-api.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now cardano-kb-api`.
+  The unit runs as non-root with `ProtectSystem=strict`, restarts on failure and allows 25 s for graceful shutdown.
+- Put a TLS-terminating reverse proxy (nginx, Caddy, a cloud load balancer) in front; set `KB_ROOT_PATH` if served under a prefix.
+- One process ≈ one model copy (≈150–250 MB, estimated, not measured under load). The rate limiter is per process; use a gateway limiter
+  for global limits across processes or hosts.
+- Upgrade: `git pull && ./scripts/native/install.sh && sudo systemctl restart cardano-kb-api`.
 
-## 5. Without Docker
+## 5. Development database and tests (native)
+`scripts/native/fixture_db.sh` (Debian 12 / Ubuntu 22.04+, amd64/arm64, root) installs PostgreSQL 18 (PGDG), the official ParadeDB
+pg_search 0.27.0 package and pgvector 0.8.x, configures `shared_preload_libraries='pg_search'`, port 55433, localhost only, and creates
+database `kbfixture`. It is idempotent and reuses a server already running on the port.
 ```bash
-python3.12 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-set -a; . ./.env; set +a
-uvicorn app.main:app --host "$KB_API_HOST" --port "$KB_API_PORT" --proxy-headers --timeout-graceful-shutdown 20
-```
-
-## 6. Development database (fixture)
-```bash
+sudo FIXTURE_ADMIN_PASSWORD=<local-pw> ./scripts/native/fixture_db.sh
 export KB_FIXTURE_DIR=/authorised/path/cardano-kb-api-development-handover/test_fixture
-export KB_HANDOVER_DIR=/authorised/path/cardano-kb-api-development-handover
-docker compose -f docker-compose.test.yml up -d kb-fixture-db
-./scripts/restore_fixture.sh docker            # creates vector before pg_search (fixture order bug), restores, checks, creates role
+FIXTURE_ADMIN_URL=postgresql://postgres:<local-pw>@127.0.0.1:55433/kbfixture FIXTURE_RO_PASSWORD=<ro-pw> ./scripts/restore_fixture.sh native
+KB_TEST_DATABASE_URL=postgresql://cardano_kb_api:<ro-pw>@127.0.0.1:55433/kbfixture \
+KB_HANDOVER_DIR=/authorised/path/cardano-kb-api-development-handover ./scripts/native/test.sh
+```
+`restore_fixture.sh` creates the `vector` extension before running the fixture (pg_search 0.27.0 requires it), runs
+`fixture_checks.sql` and creates the read-only role. Other platforms: install the same three components manually, then run the same scripts.
+
+## 6. Docker (optional)
+```bash
+cp .env.example .env            # fill in placeholders
+docker compose up -d --build    # API only; model baked into the image; binds 127.0.0.1:8080
+docker compose -f docker-compose.test.yml up -d kb-fixture-db && ./scripts/restore_fixture.sh docker
 docker compose -f docker-compose.test.yml run --rm tests
 ```
-Natively: install PostgreSQL 18, `postgresql-18-pg-search` 0.27.0 (ParadeDB release .deb), `postgresql-18-pgvector` 0.8.x, set
-`shared_preload_libraries='pg_search'`, then `FIXTURE_ADMIN_URL=... ./scripts/restore_fixture.sh native`.
+Container: non-root, read-only root filesystem, no capabilities, health check on `/v1/health`, `KB_EMBED_LOCAL_FILES_ONLY=true`.
+**Not built or run in the build environment** (no Docker available); treat as unverified until run on a Docker host.
 
 ## 7. Operations
 | Endpoint | Purpose |
@@ -68,6 +90,6 @@ Logs: one JSON object per line (request id, route, status, latency, key id). API
 If the database is down at start-up the API still starts, `/v1/ready` returns 503 and the pool is re-created on the next request.
 
 ## 8. Publishing the repository
-The repository is Git-ready (`git init` done, `.gitignore` excludes secrets, fixtures, handover content and model caches). Push with your
-Git host (e.g. "Save to GitHub"), then add CI that runs `docker compose -f docker-compose.test.yml run --rm tests` against a fixture
-provided from a secure location.
+The repository is Git-ready (`.gitignore` excludes secrets, fixtures, handover content and model caches). Push with your
+Git host (e.g. "Save to GitHub"), then add CI that runs `scripts/native/fixture_db.sh`, `scripts/restore_fixture.sh native` and
+`scripts/native/test.sh` against a fixture provided from a secure location (or the optional Docker test stack).

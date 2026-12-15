@@ -1,0 +1,20 @@
+Native (non-Docker) route — end-to-end verification, 2026-12-15, Debian 12 aarch64 pod
+The pod had been restarted: all system packages and the previous fixture database were gone, so every step ran from scratch.
+
+1. Fixture database server   sudo FIXTURE_ADMIN_PASSWORD=*** ./scripts/native/fixture_db.sh
+   rc=0, 29.4 s: installed postgresql-18 18.7-1.pgdg12+5, postgresql-18-pg-search 0.27.0, postgresql-18-pgvector 0.8.7-2.pgdg12+1;
+   server on 127.0.0.1:55433, database kbfixture
+2. Fixture restore + read-only role   KB_FIXTURE_DIR=... FIXTURE_ADMIN_URL=... ./scripts/restore_fixture.sh native
+   rc=0, 1.4 s: "FIXTURE: knowledge_chunks_bm25_idx created with production options"; checks 207 / 206 / 2715 / 2715, 0 orphans,
+   0 stale, 0 incomplete; role cardano_kb_api created
+3. Application install (clean copy of the repository, no .venv / .cache / .secrets)
+   prerequisite found missing on Debian: python3-venv (install.sh now says so and exits 1); after apt-get install python3-venv:
+   PYTHON=/usr/bin/python3 ./scripts/native/install.sh   rc=0, 28.7 s (venv, pinned deps, model prefetch "384 dims")
+   installed: fastapi 0.141.1, asyncpg 0.32.0, fastembed 0.9.1, pydantic 2.14.4, uvicorn 0.25.0, onnxruntime 1.32.0
+4. Run   ./scripts/native/run.sh  (port 8090, .env from .env.example, key from scripts/generate_api_key.py)
+   GET /v1/health 200; GET /docs 200; GET /v1/entries without key 401
+   started before the DB existed: /v1/ready 503 not_ready -> after steps 1-2, without restart: /v1/ready 200 "ready" (all checks true)
+   POST /v1/search "What is a DRep?" -> hybrid, not degraded, top c2411b0b-...:9 (0.0384) — same as the supervisor deployment
+   GET /v1/stats -> 207 entries, 2715 parts
+   SIGTERM -> "shutdown complete", process exited
+5. Tests   ./scripts/native/test.sh   49 passed in 6.55 s (fresh venv)

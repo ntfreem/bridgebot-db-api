@@ -155,3 +155,8 @@ Independent application; connects to existing ParadeDB; fixture restored and ver
 ## Decisions made with user / defaults
 - Build environment note: if Docker is not available in the pod, install ParadeDB/Postgres + pg_search + pgvector natively for the isolated dev DB, still provide Dockerfile/compose, and report honestly that the Docker build could not be executed here if so.
 - Place the repository at /app/cardano-kb-api/. Existing /app/frontend is not part of scope; Swagger/ReDoc are the UI. Exposing the API via the preview URL (/api prefix routing) for browsing docs is fine.
+
+## Round 2 — Docker optional (user request, verbatim)
+"I dont want docker to be the only route for building we can make it optional later"
+- Make a native (non-Docker) build/install/run path the primary, documented route (README, docs, scripts, IMPLEMENTATION_REPORT deployment section). Docker files remain as an optional route.
+- Verify the native route end to end here and report actual results.
