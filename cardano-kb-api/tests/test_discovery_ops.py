@@ -5,10 +5,11 @@ import pytest
 
 from app.core.errors import EmbeddingUnavailable
 from app.main import app
-from tests.conftest import h
+from tests.conftest import SAMPLE, SNAP, h
 
 pytestmark = pytest.mark.asyncio
-CIP30 = "e4ac9b6a-f804-4023-a907-8adc88294fb1"
+S = SAMPLE["id"]
+FULL = SNAP.visible("full")
 
 
 async def test_discovery(client):
@@ -21,42 +22,51 @@ async def test_discovery(client):
     vs = (await client.get("/v1/vector-spaces", headers=h("read"))).json()["data"][0]
     assert vs["dimensions"] == 384 and vs["stored"][0]["dims"] == 384 and vs["stored"][0]["embed_model"] == "BAAI/bge-small-en-v1.5"
     cats = (await client.get("/v1/categories", headers=h("read"))).json()["data"]
-    assert sum(c["entries"] for c in cats) == 201
+    assert sum(c["entries"] for c in cats) == len(SNAP.visible("read"))
     src = (await client.get("/v1/sources", headers=h("read"))).json()["data"]
-    assert {s["domain"] for s in src} >= {"cips.cardano.org", "developers.cardano.org"}
+    assert {s["domain"] for s in src} == {e["domain"] for e in SNAP.visible("read") if e["domain"]}
     sch = (await client.get("/v1/schema", headers=h("read"))).json()
     assert "entry" in sch["data"]["entities"] and "document versions/history" in sch["data"]["not_available"]
 
 
 async def test_statistics(client):
     s = (await client.get("/v1/stats", headers=h("full"))).json()["data"]["totals"]
-    assert s["entries"] == 207 and s["active_entries"] == 206 and s["parts"] == 2715 and s["embedded_parts"] == 2715
+    assert s["entries"] == len(FULL) and s["active_entries"] == sum(e["is_active"] for e in FULL)
+    assert s["parts"] == sum(e["n_parts"] for e in FULL) and s["embedded_parts"] == sum(e["n_embedded"] for e in FULL)
     s_url = (await client.get("/v1/stats", params={"type": "url"}, headers=h("full"))).json()["data"]["totals"]
-    assert s_url["entries"] == 168
+    assert s_url["entries"] == sum(e["type"] == "url" for e in FULL)
     q = (await client.get("/v1/quality", headers=h("full"))).json()["data"]
-    assert q["embeddings"]["missing"] == 0 and q["incomplete_groups"] == [] and q["stale_entries"] == 0 and q["entries_without_parts"] == 0
-    assert len(q["duplicate_canonical_urls"]) == 2 and len(q["near_duplicates"]) == 9
+    assert q["embeddings"]["missing"] == sum(e["n_parts"] - e["n_embedded"] for e in FULL)
+    assert q["stale_entries"] == sum(e["n_stale"] > 0 for e in FULL) and q["entries_without_parts"] == sum(e["n_parts"] == 0 for e in FULL)
+    urls = [e["canonical_url"] for e in FULL if e["canonical_url"]]
+    assert len(q["duplicate_canonical_urls"]) == len({u for u in urls if urls.count(u) > 1})
+    assert isinstance(q["incomplete_groups"], list) and isinstance(q["near_duplicates"], list)
     f = (await client.get("/v1/freshness", params={"by": "domain"}, headers=h("read"))).json()
     assert f["data"] and f["unavailable"] == ["publication_date", "verification_date"]
     assert (await client.get("/v1/freshness", params={"by": "nope"}, headers=h("read"))).status_code == 422
     cov = (await client.get("/v1/coverage", headers=h("full"))).json()["data"]
-    assert cov["field_coverage"]["with_parts"] == 207
+    assert cov["field_coverage"]["with_parts"] == sum(e["n_parts"] > 0 for e in FULL)
 
 
 async def test_export_formats_and_pagination(client):
-    r = await client.get("/v1/export", params={"limit": 100}, headers=h("full"))
-    first = [json.loads(x) for x in r.text.splitlines()]
-    assert len(first) == 100 and r.headers["x-next-cursor"]
-    r2 = await client.get("/v1/export", params={"limit": 500, "cursor": r.headers["x-next-cursor"]}, headers=h("full"))
-    second = [json.loads(x) for x in r2.text.splitlines()]
-    assert len(second) == 107 and "x-next-cursor" not in r2.headers
-    assert not {e["entry_id"] for e in first} & {e["entry_id"] for e in second}
+    pages, cursor = [], None
+    while True:
+        r = await client.get("/v1/export", params={"limit": 100} | ({"cursor": cursor} if cursor else {}), headers=h("full"))
+        assert r.status_code == 200
+        pages.append([json.loads(x) for x in r.text.splitlines() if x])
+        if not (cursor := r.headers.get("x-next-cursor")):
+            break
+    assert all(len(p) == 100 for p in pages[:-1]) and len(pages[-1]) <= 100
+    exported = [e["entry_id"] for p in pages for e in p]
+    assert len(exported) == len(set(exported)) and set(exported) == SNAP.ids("full")
     csv_r = await client.get("/v1/export", params={"format": "csv", "limit": 5}, headers=h("full"))
     assert csv_r.headers["content-type"].startswith("text/csv") and csv_r.text.startswith("entry_id,")
-    v1 = await client.get("/v1/export", params={"format": "bridgebot_v1", "type": "url", "title_contains": "CIP-0030"}, headers=h("full"))
+    v1 = await client.get("/v1/export", params={"format": "bridgebot_v1", "entry_id": S}, headers=h("full"))
     rows = v1.json()
-    assert len(rows) == 4 and rows[0]["title"].endswith("(part 1/4)") and all(len(x["content"]) <= 8000 for x in rows)
-    assert "".join(x["content"] for x in rows) == (await client.get(f"/v1/entries/{CIP30}", headers=h("full"))).json()["data"]["content"]
+    assert rows and all(len(x["content"]) <= 8000 for x in rows)
+    if len(rows) > 1:
+        assert rows[0]["title"].endswith(f"(part 1/{len(rows)})")
+    assert "".join(x["content"] for x in rows) == (await client.get(f"/v1/entries/{S}", headers=h("full"))).json()["data"]["content"]
     assert (await client.get("/v1/export", params={"limit": 501}, headers=h("full"))).status_code == 413
     assert (await client.get("/v1/export", params={"cursor": "zzz"}, headers=h("full"))).status_code == 400
 
@@ -121,7 +131,7 @@ async def test_query_timeout_and_db_errors(client, monkeypatch):
 
 
 async def test_real_statement_timeout(client, monkeypatch):
-    """A genuine statement timeout on the fixture (1 ms) is reported as 504."""
+    """A genuine statement timeout (1 ms) is reported as 504."""
     monkeypatch.setattr(app.state.db.settings, "statement_timeout_ms", 1)
     r = await client.get("/v1/quality", headers=h("full"))
     assert r.status_code == 504

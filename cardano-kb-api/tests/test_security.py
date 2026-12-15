@@ -1,23 +1,36 @@
-"""Authentication, authorisation and restricted-knowledge isolation across every applicable endpoint."""
+"""Authentication, authorisation and restricted-knowledge isolation across every applicable endpoint (against the live snapshot)."""
+import re
+
 import pytest
 
-from tests.conftest import FIX, OTHER, h
+from tests.conftest import DOC, FIX, NOTE, OTHER, SAMPLE, SNAP, TICKET, h
 
 pytestmark = pytest.mark.asyncio
-TICKET = "syn-ticket-solution-0001"
-NOTE = "syn-tech-note-0001"
-DOC = "syn-document-0001"
-CIP30 = "e4ac9b6a-f804-4023-a907-8adc88294fb1"
+S = SAMPLE["id"]
+HIDDEN_FROM_READ = SNAP.hidden_from("read")
+HIDDEN_FROM_INTERNAL = SNAP.hidden_from("internal")
+RESTRICTED = [e for e in SNAP.of_class("customer_ticket_solution") if e["n_parts"]]
+needs_restricted = pytest.mark.skipif(not RESTRICTED, reason="workspace has no restricted (customer ticket) entries")
 
-PROTECTED_GETS = ["/v1/entries", f"/v1/entries/{CIP30}", f"/v1/entries/{CIP30}/parts", f"/v1/entries/{CIP30}/reconstruct",
-                  f"/v1/entries/{CIP30}/provenance", f"/v1/entries/{CIP30}/related", "/v1/chunks", f"/v1/chunks/{CIP30}:1",
-                  f"/v1/chunks/{CIP30}:1/provenance", f"/v1/chunks/{CIP30}:1/similar", "/v1/faqs", "/v1/technical-notes", "/v1/cips/30",
-                  "/v1/sources", "/v1/sources/cips.cardano.org", "/v1/freshness", "/v1/capabilities", "/v1/categories", "/v1/tags",
+PROTECTED_GETS = ["/v1/entries", f"/v1/entries/{S}", f"/v1/entries/{S}/parts", f"/v1/entries/{S}/reconstruct",
+                  f"/v1/entries/{S}/provenance", f"/v1/entries/{S}/related", "/v1/chunks", f"/v1/chunks/{S}:1",
+                  f"/v1/chunks/{S}:1/provenance", f"/v1/chunks/{S}:1/similar", "/v1/faqs", "/v1/technical-notes", "/v1/cips/1",
+                  "/v1/sources", f"/v1/sources/{SAMPLE['domain']}", "/v1/freshness", "/v1/capabilities", "/v1/categories", "/v1/tags",
                   "/v1/vector-spaces", "/v1/search-methods", "/v1/schema", "/v1/stats", "/v1/coverage", "/v1/quality", "/v1/export", "/metrics"]
-PROTECTED_POSTS = [("/v1/entries/batch", {"ids": [CIP30]}), ("/v1/chunks/batch", {"ids": [f"{CIP30}:1"]}), ("/v1/search", {"query": "drep"}),
+PROTECTED_POSTS = [("/v1/entries/batch", {"ids": [S]}), ("/v1/chunks/batch", {"ids": [f"{S}:1"]}), ("/v1/search", {"query": "drep"}),
                    ("/v1/search/exact", {"query": "drep"}), ("/v1/search/phrase", {"query": "drep"}), ("/v1/search/bm25", {"query": "drep"}),
                    ("/v1/search/semantic", {"query": "drep"}), ("/v1/search/vector", {"vector": [0.1] * 384}),
                    ("/v1/search/hybrid", {"query": "drep"}), ("/v1/search/code", {"query": "drep"}), ("/v1/search/batch", {"searches": [{"query": "a"}]})]
+
+
+def leaked(r, hidden: set) -> list:
+    return [x["entry_id"] for x in r.json()["data"] if x["entry_id"] in hidden or x.get("data_class") == "customer_ticket_solution"]
+
+
+def query_from(entry: dict) -> str:
+    """A searchable query built from an entry's own title (punctuation stripped, at most 8 words)."""
+    words = re.findall(r"[A-Za-z0-9]{3,}", entry["title"])
+    return " ".join(words[:8]) or entry["title"]
 
 
 async def test_every_endpoint_requires_a_key(client):
@@ -53,77 +66,122 @@ async def test_scope_requirements(client):
 
 
 async def test_restricted_records_hidden_by_direct_access(client):
-    for rid in (TICKET, NOTE, DOC):
-        assert (await client.get(f"/v1/entries/{rid}", headers=h("read"))).status_code == 404
-        assert (await client.get(f"/v1/chunks/{rid}:1", headers=h("read"))).status_code == 404
-        assert (await client.get(f"/v1/entries/{rid}/reconstruct", headers=h("read"))).status_code == 404
-        assert (await client.get(f"/v1/entries/{rid}/provenance", headers=h("read"))).status_code == 404
-    assert (await client.get(f"/v1/entries/{TICKET}", headers=h("internal"))).status_code == 404
-    assert (await client.get(f"/v1/entries/{NOTE}", headers=h("internal"))).status_code == 200
-    r = await client.get(f"/v1/entries/{TICKET}", headers=h("full"))
-    assert r.status_code == 200 and r.json()["data"]["data_class"] == "customer_ticket_solution"
+    probes = [e for e in (TICKET, NOTE, DOC) if e]
+    if not probes:
+        pytest.skip("workspace has no restricted or internal entries")
+    for e in probes:
+        rid = e["id"]
+        assert (await client.get(f"/v1/entries/{rid}", headers=h("read"))).status_code == 404, rid
+        assert (await client.get(f"/v1/chunks/{rid}:1", headers=h("read"))).status_code == 404, rid
+        assert (await client.get(f"/v1/entries/{rid}/reconstruct", headers=h("read"))).status_code == 404, rid
+        assert (await client.get(f"/v1/entries/{rid}/provenance", headers=h("read"))).status_code == 404, rid
+    if TICKET:
+        assert (await client.get(f"/v1/entries/{TICKET['id']}", headers=h("internal"))).status_code == 404
+        r = await client.get(f"/v1/entries/{TICKET['id']}", headers=h("full"))
+        assert r.status_code == 200 and r.json()["data"]["data_class"] == "customer_ticket_solution"
+    if NOTE:
+        assert (await client.get(f"/v1/entries/{NOTE['id']}", headers=h("internal"))).status_code == 200
 
 
+async def test_every_restricted_entry_is_hidden(client):
+    """Direct lookup of *every* entry the read key must not see returns 404 (batch endpoint, 100 ids per call)."""
+    hidden = sorted(HIDDEN_FROM_READ)
+    if not hidden:
+        pytest.skip("nothing is hidden from kb.read in this workspace")
+    for i in range(0, len(hidden), 100):
+        chunk = hidden[i:i + 100]
+        r = await client.post("/v1/entries/batch", json={"ids": chunk}, headers=h("read"))
+        assert r.status_code == 200 and r.json()["data"] == [] and sorted(r.json()["missing"]) == chunk
+
+
+@needs_restricted
 async def test_client_filters_cannot_widen_access(client):
     r = await client.get("/v1/entries", params={"kind": "ticket_solution", "data_class": "customer_ticket_solution"}, headers=h("read"))
     assert r.json()["data"] == []
-    r = await client.post("/v1/search/bm25", json={"query": "redeem portal address", "limit": 50,
-                                                   "filters": {"entry_ids": [TICKET], "data_classes": ["customer_ticket_solution"]}}, headers=h("read"))
+    t = RESTRICTED[0]
+    r = await client.post("/v1/search/bm25", json={"query": query_from(t), "limit": 50,
+                                                   "filters": {"entry_ids": [t["id"]], "data_classes": ["customer_ticket_solution"]}}, headers=h("read"))
     assert r.json()["data"] == []
     r = await client.get("/v1/entries", params={"tag": "zendesk"}, headers=h("internal"))
     assert r.json()["data"] == []
 
 
+@needs_restricted
 async def test_restricted_never_in_search_results(client):
-    queries = [("redeem portal rejects address", "bm25"), ("transaction fails after signing", "hybrid"), ("thaw schedule Discord", "semantic"),
-               ("wallet shows an outdated balance", "hybrid"), ("node operations checklist", "bm25"), ("SYNTHETIC EXAMPLE", "exact")]
-    for q, m in queries:
-        r = await client.post("/v1/search", json={"query": q, "method": m, "limit": 50, "min_similarity": -1}, headers=h("read"))
-        assert r.status_code == 200
-        assert not [x for x in r.json()["data"] if x["entry_id"].startswith("syn-")], (q, m)
-        full = await client.post("/v1/search", json={"query": q, "method": m, "limit": 50, "min_similarity": -1}, headers=h("full"))
-        assert any(x["entry_id"].startswith("syn-") for x in full.json()["data"]), (q, m)
+    """Queries built from restricted entries' own titles: never returned to kb.read / kb.internal, found by the full key."""
+    sample = RESTRICTED[:: max(1, len(RESTRICTED) // 4)][:4]
+    found_by_full = 0
+    for t in sample:
+        q = query_from(t)
+        for m in ("bm25", "hybrid", "semantic"):
+            body = {"query": q, "method": m, "limit": 50, "min_similarity": -1}
+            for key, hidden in (("read", HIDDEN_FROM_READ), ("internal", HIDDEN_FROM_INTERNAL)):
+                r = await client.post("/v1/search", json=body, headers=h(key))
+                assert r.status_code == 200
+                assert not leaked(r, hidden), (key, q, m, leaked(r, hidden)[:5])
+            full = await client.post("/v1/search", json=body, headers=h("full"))
+            found_by_full += any(x["data_class"] == "customer_ticket_solution" for x in full.json()["data"])
+        exact = await client.post("/v1/search/exact", json={"query": t["title"], "match": "equals", "field": "title"}, headers=h("read"))
+        assert exact.json()["data"] == [], t["id"]
+    assert found_by_full, "the full key found no restricted entries: the leak checks above would be vacuous"
 
 
 async def test_inactive_never_in_search(client):
-    r = await client.post("/v1/search/bm25", json={"query": "inactive entries stored", "limit": 50}, headers=h("full"))
-    assert "syn-tech-note-0002" not in {x["entry_id"] for x in r.json()["data"]}
+    inactive = [e for e in SNAP.visible("full") if not e["is_active"] and e["n_parts"]]
+    if not inactive:
+        pytest.skip("workspace has no inactive entries")
+    for e in inactive[:5]:
+        r = await client.post("/v1/search/bm25", json={"query": query_from(e), "limit": 50}, headers=h("full"))
+        assert e["id"] not in {x["entry_id"] for x in r.json()["data"]}
 
 
 async def test_restricted_not_in_similarity(client):
-    for path in (f"/v1/chunks/{CIP30}:1/similar?limit=50", f"/v1/entries/{CIP30}/related?limit=50"):
+    for path in (f"/v1/chunks/{S}:1/similar?limit=50", f"/v1/entries/{S}/related?limit=50"):
         r = await client.get(path, headers=h("read"))
-        assert not [x for x in r.json()["data"] if x["entry_id"].startswith("syn-")]
-    c = (await client.get(f"/v1/chunks/{TICKET}:1", params={"include_embedding": "true"}, headers=h("full"))).json()["data"]
-    r = await client.post("/v1/search/vector", json={"vector": c["embedding"], "limit": 50, "min_similarity": -1}, headers=h("read"))
-    assert not [x for x in r.json()["data"] if x["entry_id"].startswith("syn-")]
+        assert not leaked(r, HIDDEN_FROM_READ), path
+    if RESTRICTED:
+        t = RESTRICTED[0]["id"]
+        c = (await client.get(f"/v1/chunks/{t}:1", params={"include_embedding": "true"}, headers=h("full"))).json()["data"]
+        for key, hidden in (("read", HIDDEN_FROM_READ), ("internal", HIDDEN_FROM_INTERNAL)):
+            r = await client.post("/v1/search/vector", json={"vector": c["embedding"], "limit": 50, "min_similarity": -1}, headers=h(key))
+            assert not leaked(r, hidden), key
 
 
 async def test_restricted_not_in_counts_or_metadata(client):
     s_read = (await client.get("/v1/stats", headers=h("read"))).json()["data"]
     s_full = (await client.get("/v1/stats", headers=h("full"))).json()["data"]
-    assert s_full["totals"]["entries"] == 207 and s_read["totals"]["entries"] == 201
+    assert s_full["totals"]["entries"] == len(SNAP.visible("full")) and s_read["totals"]["entries"] == len(SNAP.visible("read"))
     assert {k["data_class"] for k in s_read["by_kind"]} <= {"public_web", "org_faq"}
     tags = {t["tag"] for t in (await client.get("/v1/tags", params={"limit": 1000}, headers=h("read"))).json()["data"]}
-    assert not {t for t in tags if t.startswith("zendesk") or t == "synthetic-fixture"}
+    assert not {t for t in tags if t.startswith("zendesk")}
     full_tags = {t["tag"] for t in (await client.get("/v1/tags", params={"limit": 1000}, headers=h("full"))).json()["data"]}
-    assert "zendesk" in full_tags
+    assert full_tags == {t for e in SNAP.visible("full") for t in e["tags"]} or len(full_tags) == 1000
     q = (await client.get("/v1/quality", headers=h("read"))).json()["data"]
-    assert q["embeddings"]["total"] == s_read["totals"]["parts"]
+    assert q["embeddings"]["total"] == s_read["totals"]["parts"] == sum(e["n_parts"] for e in SNAP.visible("read"))
     cov = (await client.get("/v1/coverage", headers=h("read"))).json()["data"]
-    assert cov["field_coverage"]["entries"] == 201
+    assert cov["field_coverage"]["entries"] == len(SNAP.visible("read"))
+    cats = (await client.get("/v1/categories", headers=h("read"))).json()["data"]
+    assert sum(c["entries"] for c in cats) == len(SNAP.visible("read"))
 
 
 async def test_restricted_not_in_export(client):
-    r = await client.get("/v1/export", params={"limit": 500}, headers=h("exportonly"))
-    lines = [x for x in r.text.splitlines() if x]
-    assert r.status_code == 200 and len(lines) == 201 and "syn-ticket" not in r.text and "syn-tech-note" not in r.text
-    r = await client.get("/v1/export", params={"limit": 500}, headers=h("full"))
-    assert len([x for x in r.text.splitlines() if x]) == 207
+    async def export_all(key):
+        lines, cursor = [], None
+        while True:
+            r = await client.get("/v1/export", params={"limit": 500} | ({"cursor": cursor} if cursor else {}), headers=h(key))
+            assert r.status_code == 200
+            lines += [x for x in r.text.splitlines() if x]
+            if not (cursor := r.headers.get("x-next-cursor")):
+                return "\n".join(lines), len(lines)
+    text, n = await export_all("exportonly")
+    assert n == len(SNAP.visible("read"))
+    assert not [i for i in HIDDEN_FROM_READ if i in text]
+    _, n_full = await export_all("full")
+    assert n_full == len(SNAP.visible("full"))
 
 
 async def test_workspace_isolation(client):
-    assert (await client.get(f"/v1/entries/{CIP30}", headers=h("other"))).status_code == 404
+    assert (await client.get(f"/v1/entries/{S}", headers=h("other"))).status_code == 404
     r = await client.get("/v1/stats", headers=h("other"))
     assert r.json()["data"]["totals"]["entries"] == 0
     r = await client.post("/v1/search", json={"query": "DRep"}, headers=h("other"))
