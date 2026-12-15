@@ -1,0 +1,7 @@
+2026-12-15 connection recovery check (preview pod, API on :8001/api, fixture DB under supervisor)
+1. supervisorctl stop paradedb_fixture
+   GET /v1/ready      -> 503
+   GET /v1/entries    -> 503 {"type":"/errors/database-unavailable","detail":"The knowledge database is not reachable."}
+2. supervisorctl start paradedb_fixture
+   GET /v1/ready      -> 200
+   GET /v1/entries    -> 200, 200 (pool connections re-established without API restart)

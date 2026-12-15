@@ -1,0 +1,1199 @@
+{
+ "summary": {
+  "bm25": {
+   "mean_overlap_at_10": 0.954,
+   "exact_order_cases": 22,
+   "cases": 62
+  },
+  "vector": {
+   "mean_overlap_at_10": 0.977,
+   "exact_order_cases": 54,
+   "cases": 62
+  },
+  "hybrid": {
+   "mean_overlap_at_10": 0.95,
+   "exact_order_cases": 26,
+   "cases": 62
+  }
+ },
+ "cases": [
+  {
+   "qid": "Q01",
+   "query": "CIP-30",
+   "bm25": {
+    "overlap_at_10": 7,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q02",
+   "query": "CIP-0019",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q03",
+   "query": "CIP-1694",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q04",
+   "query": "govActionDeposit",
+   "bm25": {
+    "overlap_at_10": 4,
+    "expected_n": 4,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q05",
+   "query": "serialiseData",
+   "bm25": {
+    "overlap_at_10": 4,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q06",
+   "query": "TxBodyContent",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q07",
+   "query": "--testnet-magic",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 7,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q08",
+   "query": "stake_vkey",
+   "bm25": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q09",
+   "query": "What is a DRep?",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q10",
+   "query": "Bech32 address prefixes",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q11",
+   "query": "eUTXO model explained",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q12",
+   "query": "Plutus V3",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q13",
+   "query": "KES period",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q14",
+   "query": "inline datums",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q15",
+   "query": "reference scripts",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q16",
+   "query": "reference inputs",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q17",
+   "query": "collateral output",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q18",
+   "query": "asset fingerprint",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q19",
+   "query": "coin selection algorithm",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q20",
+   "query": "message signing",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q21",
+   "query": "How does Ouroboros consensus work?",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q22",
+   "query": "how do stake pool rewards relate to pledge",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q23",
+   "query": "why are transactions deterministic on Cardano",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q24",
+   "query": "what is a blockchain",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q25",
+   "query": "how to secure a stake pool server",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 7,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q26",
+   "query": "how do I mint an NFT",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q27",
+   "query": "build and sign a transaction with cardano-cli",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q28",
+   "query": "write a validator in Aiken",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q29",
+   "query": "register a stake pool certificate",
+   "bm25": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q30",
+   "query": "query the chain tip",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q31",
+   "query": "connect a dApp to a wallet browser extension",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q32",
+   "query": "token metadata registry submission",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q33",
+   "query": "run cardano-node relay topology",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q34",
+   "query": "install cardano-node from source",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q35",
+   "query": "test validators locally",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q36",
+   "query": "How do I complete a manual claim?",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q37",
+   "query": "what is thawing",
+   "bm25": {
+    "overlap_at_10": 2,
+    "expected_n": 2,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q38",
+   "query": "can someone else redeem my tokens for me",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q39",
+   "query": "which wallets are supported for claiming",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q40",
+   "query": "what happens to unclaimed NIGHT",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q41",
+   "query": "do I pay transaction fees to redeem NIGHT",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q42",
+   "query": "what is the Lost-and-Found phase",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q43",
+   "query": "cardano-cli transaction build --tx-in --change-address",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q44",
+   "query": "validator datum redeemer context Aiken code",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q45",
+   "query": "GET accounts endpoint stake address API",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q46",
+   "query": "cardano-cli query utxo --address",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q47",
+   "query": "differences between Alonzo and Babbage protocol parameters",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q48",
+   "query": "catalyst registration metadata format",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q49",
+   "query": "stake pool metadata extended",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q50",
+   "query": "keys",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q51",
+   "query": "pool",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q52",
+   "query": "redeem",
+   "bm25": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q53",
+   "query": "metadata",
+   "bm25": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q54",
+   "query": "best pizza recipe in Naples",
+   "bm25": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 2,
+    "expected_n": 2,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 2,
+    "expected_n": 2,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q55",
+   "query": "how do I bake sourdough bread",
+   "bm25": {
+    "overlap_at_10": 2,
+    "expected_n": 2,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q56",
+   "query": "Solana validator hardware requirements",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 6,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q57",
+   "query": "weather tomorrow in Dublin",
+   "bm25": {
+    "overlap_at_10": 1,
+    "expected_n": 1,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 1,
+    "expected_n": 1,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q58",
+   "query": "Shelley era protocol parameters",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q59",
+   "query": "Byron genesis file",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q60",
+   "query": "architecture decision record CLI output",
+   "bm25": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  },
+  {
+   "qid": "Q61",
+   "query": "hello",
+   "bm25": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 5,
+    "expected_n": 5,
+    "exact_order": true
+   },
+   "hybrid": {
+    "overlap_at_10": 5,
+    "expected_n": 5,
+    "exact_order": true
+   }
+  },
+  {
+   "qid": "Q62",
+   "query": "what is the",
+   "bm25": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "vector": {
+    "overlap_at_10": 5,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "hybrid": {
+    "overlap_at_10": 6,
+    "expected_n": 10,
+    "exact_order": false
+   }
+  }
+ ]
+}

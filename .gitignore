@@ -87,3 +87,8 @@ mobile/.metro-cache/
 
 # overlay black-box crash/user-report dumps — session data, never history
 **/.emergent/recordings/
+
+# cardano-kb-api: confidential handover package, fixture and local model cache must never be pushed
+/handover/
+/.model_cache/
+*.sql.gz

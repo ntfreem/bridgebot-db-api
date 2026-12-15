@@ -1,0 +1,2846 @@
+{
+ "listEntries": {
+  "data": [
+   {
+    "entry_id": "b76560d0-037e-44bf-b608-26a75569b8e1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "title": "Why do I see \"forbidden\"/\"request blocked\" error on the redeem portal?",
+    "type": "faq",
+    "kind": "faq",
+    "data_class": "org_faq",
+    "metadata": {
+     "category": null,
+     "tags": [],
+     "priority": 2,
+     "is_active": true,
+     "parts": 1,
+     "content_chars": 396
+    },
+    "content": null,
+    "provenance": {
+     "level": "entry",
+     "url": null,
+     "canonical_url": null,
+     "domain": null,
+     "filename": null,
+     "import_key": null,
+     "ingested_at": "2026-11-26T15:58:36.672493Z",
+     "updated_at": null,
+     "content_fingerprint": "7829c2e87dc5f2caf2e146ce4d38f4df47640735426ca66161709867d499937b",
+     "fingerprint_current": true,
+     "citation": {
+      "title": "Why do I see \"forbidden\"/\"request blocked\" error on the redeem portal?",
+      "url": null,
+      "domain": null,
+      "accessed_or_ingested_at": "2026-11-26T15:58:36.672493Z"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "fields_included": [
+     "identifiers",
+     "metadata"
+    ]
+   },
+   {
+    "entry_id": "dbf66da9-930a-44c6-ae1d-acf596441c3f",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "title": "After connecting a wallet, can I complete a claim manually?",
+    "type": "faq",
+    "kind": "faq",
+    "data_class": "org_faq",
+    "metadata": {
+     "category": null,
+     "tags": [],
+     "priority": 2,
+     "is_active": true,
+     "parts": 1,
+     "content_chars": 96
+    },
+    "content": null,
+    "provenance": {
+     "level": "entry",
+     "url": null,
+     "canonical_url": null,
+     "domain": null,
+     "filename": null,
+     "import_key": null,
+     "ingested_at": "2026-11-24T10:56:38.917674Z",
+     "updated_at": null,
+     "content_fingerprint": "959b3040267b82c76acb735bf5372711e2d57895f9d1cb435b4902ab31449a3f",
+     "fingerprint_current": true,
+     "citation": {
+      "title": "After connecting a wallet, can I complete a claim manually?",
+      "url": null,
+      "domain": null,
+      "accessed_or_ingested_at": "2026-11-24T10:56:38.917674Z"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "fields_included": [
+     "identifiers",
+     "metadata"
+    ]
+   }
+  ],
+  "page": {
+   "limit": 5,
+   "returned": 5,
+   "next_cursor": "eyJvIjogNSwgInMiOiAiZW50cmllc3xjcmVhdGVkX2F0fGRlc2N8e1widHlwZXNcIjpudWxsLFwia2luZHNcIjpudWxsLFwiZGF0YV9jbGFzc2VzXCI6bnVsbCxcImNhdGVnb3JpZXNcIjpudWxsLFwidGFnc1wiOm51bGwsXCJkb21haW5cIjpudWxsLFwibWluX3ByaW9yaXR5XCI6bnVsbCxcIm1heF9wcmlvcml0eVwi…"
+  },
+  "meta": {
+   "request_id": "e801e1a72592442a99e3134d70f0e083",
+   "took_ms": 8.2,
+   "api_version": "1.0.0"
+  }
+ },
+ "getEntry": {
+  "data": {
+   "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+   "instance_id": "11111111-2222-4333-8444-555555555555",
+   "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+   "type": "url",
+   "kind": "url",
+   "data_class": "public_web",
+   "metadata": {
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "parts": 45,
+    "content_chars": 31327
+   },
+   "content": "CIP-0030 | Cardano dApp-Wallet Web Bridge\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metad…",
+   "provenance": {
+    "level": "entry",
+    "url": "https://cips.cardano.org/cip/CIP-0030",
+    "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+    "domain": "cips.cardano.org",
+    "filename": null,
+    "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+    "ingested_at": "2026-11-09T21:47:58.426506Z",
+    "updated_at": "2026-11-24T21:16:15.667385Z",
+    "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+    "fingerprint_current": true,
+    "citation": {
+     "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+     "url": "https://cips.cardano.org/cip/CIP-0030",
+     "domain": "cips.cardano.org",
+     "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z"
+    },
+    "unavailable": [
+     "publication_date",
+     "verification_date"
+    ]
+   },
+   "fields_included": [
+    "content",
+    "identifiers"
+   ]
+  },
+  "meta": {
+   "request_id": "32875a95f70c43b6a903b209cd8a8837",
+   "took_ms": 4.0,
+   "api_version": "1.0.0"
+  }
+ },
+ "batchGetEntries": {
+  "data": [
+   {
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "metadata": {
+     "category": "CIPS",
+     "tags": [],
+     "priority": 2,
+     "is_active": true,
+     "parts": 45,
+     "content_chars": 31327
+    },
+    "content": "CIP-0030 | Cardano dApp-Wallet Web Bridge\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metad…",
+    "provenance": {
+     "level": "entry",
+     "url": "https://cips.cardano.org/cip/CIP-0030",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+     "ingested_at": "2026-11-09T21:47:58.426506Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "fingerprint_current": true,
+     "citation": {
+      "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+      "url": "https://cips.cardano.org/cip/CIP-0030",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "fields_included": [
+     "content",
+     "identifiers"
+    ]
+   }
+  ],
+  "missing": [
+   "missing-id"
+  ],
+  "meta": {
+   "request_id": "083a869d7a6346a596125b5006210669",
+   "took_ms": 3.9,
+   "api_version": "1.0.0"
+  }
+ },
+ "listEntryParts": {
+  "data": [
+   {
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1",
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 1,
+    "parts": 45,
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "metadata": {
+     "content_chars": 898,
+     "embed_model": "BAAI/bge-small-en-v1.5",
+     "has_embedding": true,
+     "source_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "category": "CIPS",
+     "tags": [],
+     "priority": 2,
+     "is_active": true
+    },
+    "content": "CIP-0030 | Cardano dApp-Wallet Web Bridge\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metad…",
+    "provenance": null,
+    "embedding": null,
+    "fields_included": [
+     "content",
+     "identifiers"
+    ]
+   },
+   {
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:2",
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 2,
+    "parts": 45,
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "metadata": {
+     "content_chars": 897,
+     "embed_model": "BAAI/bge-small-en-v1.5",
+     "has_embedding": true,
+     "source_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "category": "CIPS",
+     "tags": [],
+     "priority": 2,
+     "is_active": true
+    },
+    "content": "nsaction message/comment metadata\nCIP-21\nTransaction requirements for interoperability with hardware wallets\nCIP-22\nPool operator verification\nCIP-23\nFair Min Fees\nCIP-24\nNon-Centralizing Rankings\nCIP-25\nMedia Token Metadata Standard\nCIP-26…",
+    "provenance": null,
+    "embedding": null,
+    "fields_included": [
+     "content",
+     "identifiers"
+    ]
+   }
+  ],
+  "page": {
+   "limit": 45,
+   "returned": 45,
+   "next_cursor": null
+  },
+  "meta": {
+   "request_id": "628f825830464c4ea98629d8a5f637c3",
+   "took_ms": 4.0,
+   "api_version": "1.0.0"
+  }
+ },
+ "reconstructEntry": {
+  "data": {
+   "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+   "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+   "complete": true,
+   "parts_expected": 45,
+   "parts_present": 45,
+   "missing_parts": [],
+   "all_parts_are_verbatim_slices": true,
+   "fingerprint_current": true,
+   "method": "stored_entry_text",
+   "content": null,
+   "content_chars": 31327,
+   "reconstructed_from_parts_chars": 31327,
+   "reconstructed_from_parts_matches": true,
+   "issues": []
+  },
+  "meta": {
+   "request_id": "118511f7a89c4cbf82e577433ddc0413",
+   "took_ms": 16.1,
+   "api_version": "1.0.0"
+  }
+ },
+ "listChunks": {
+  "data": [
+   {
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1",
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 1,
+    "parts": 45,
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "metadata": {
+     "content_chars": 898,
+     "embed_model": "BAAI/bge-small-en-v1.5",
+     "has_embedding": true,
+     "source_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "category": "CIPS",
+     "tags": [],
+     "priority": 2,
+     "is_active": true
+    },
+    "content": null,
+    "provenance": null,
+    "embedding": null,
+    "fields_included": [
+     "identifiers",
+     "metadata"
+    ]
+   },
+   {
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:2",
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 2,
+    "parts": 45,
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "metadata": {
+     "content_chars": 897,
+     "embed_model": "BAAI/bge-small-en-v1.5",
+     "has_embedding": true,
+     "source_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "category": "CIPS",
+     "tags": [],
+     "priority": 2,
+     "is_active": true
+    },
+    "content": null,
+    "provenance": null,
+    "embedding": null,
+    "fields_included": [
+     "identifiers",
+     "metadata"
+    ]
+   }
+  ],
+  "page": {
+   "limit": 5,
+   "returned": 5,
+   "next_cursor": "eyJvIjogNSwgInMiOiAiY2h1bmtzfGVudHJ5fGFzY3x7XCJ0eXBlc1wiOm51bGwsXCJraW5kc1wiOm51bGwsXCJkYXRhX2NsYXNzZXNcIjpudWxsLFwiY2F0ZWdvcmllc1wiOm51bGwsXCJ0YWdzXCI6bnVsbCxcImRvbWFpblwiOm51bGwsXCJtaW5fcHJpb3JpdHlcIjpudWxsLFwibWF4X3ByaW9yaXR5XCI6bnVsbCxc…"
+  },
+  "meta": {
+   "request_id": "ef9c8cf4a79e4f6cb87229e789285752",
+   "took_ms": 2.8,
+   "api_version": "1.0.0"
+  }
+ },
+ "getChunk": {
+  "data": {
+   "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1",
+   "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+   "instance_id": "11111111-2222-4333-8444-555555555555",
+   "part": 1,
+   "parts": 45,
+   "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+   "type": "url",
+   "kind": "url",
+   "data_class": "public_web",
+   "metadata": {
+    "content_chars": 898,
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "has_embedding": true,
+    "source_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true
+   },
+   "content": "CIP-0030 | Cardano dApp-Wallet Web Bridge\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metad…",
+   "provenance": {
+    "level": "inherited_from_entry",
+    "url": "https://cips.cardano.org/cip/CIP-0030",
+    "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+    "domain": "cips.cardano.org",
+    "filename": null,
+    "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+    "ingested_at": "2026-11-09T21:47:58.426506Z",
+    "updated_at": "2026-11-24T21:16:15.667385Z",
+    "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+    "fingerprint_current": null,
+    "citation": {
+     "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+     "url": "https://cips.cardano.org/cip/CIP-0030",
+     "domain": "cips.cardano.org",
+     "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z",
+     "part": 1,
+     "parts": 45,
+     "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1"
+    },
+    "unavailable": [
+     "publication_date",
+     "verification_date"
+    ]
+   },
+   "embedding": null,
+   "fields_included": [
+    "content",
+    "identifiers"
+   ]
+  },
+  "meta": {
+   "request_id": "90f86eb02aa048dd91cf76ccc29bc344",
+   "took_ms": 1.7,
+   "api_version": "1.0.0"
+  }
+ },
+ "batchGetChunks": {
+  "data": [
+   {
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1",
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 1,
+    "parts": 45,
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "metadata": {
+     "content_chars": 898,
+     "embed_model": "BAAI/bge-small-en-v1.5",
+     "has_embedding": true,
+     "source_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "category": "CIPS",
+     "tags": [],
+     "priority": 2,
+     "is_active": true
+    },
+    "content": "CIP-0030 | Cardano dApp-Wallet Web Bridge\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metad…",
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://cips.cardano.org/cip/CIP-0030",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+     "ingested_at": "2026-11-09T21:47:58.426506Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+      "url": "https://cips.cardano.org/cip/CIP-0030",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z",
+      "part": 1,
+      "parts": 45,
+      "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding": null,
+    "fields_included": [
+     "content",
+     "identifiers"
+    ]
+   }
+  ],
+  "missing": [],
+  "meta": {
+   "request_id": "94ec8b8b8e9a4c7997fd4d446c088278",
+   "took_ms": 1.6,
+   "api_version": "1.0.0"
+  }
+ },
+ "listFaqs": {
+  "data": [
+   {
+    "entry_id": "f0db1ba8-7776-4926-91dd-967049ac4ae8",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "title": "What is the benefit of connecting a wallet?",
+    "type": "faq",
+    "kind": "faq",
+    "data_class": "org_faq",
+    "metadata": {
+     "category": null,
+     "tags": [],
+     "priority": 2,
+     "is_active": true,
+     "parts": 1,
+     "content_chars": 386
+    },
+    "content": null,
+    "provenance": {
+     "level": "entry",
+     "url": null,
+     "canonical_url": null,
+     "domain": null,
+     "filename": null,
+     "import_key": null,
+     "ingested_at": "2026-11-24T10:43:12.663665Z",
+     "updated_at": null,
+     "content_fingerprint": "3a5579f97d43dbc4f5d4be1cc92bf0fcafda6d84830685229a7971e10a27340f",
+     "fingerprint_current": true,
+     "citation": {
+      "title": "What is the benefit of connecting a wallet?",
+      "url": null,
+      "domain": null,
+      "accessed_or_ingested_at": "2026-11-24T10:43:12.663665Z"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "fields_included": [
+     "identifiers",
+     "metadata"
+    ]
+   },
+   {
+    "entry_id": "ef4bdf06-2e09-478a-a608-b6f77c021734",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "title": "What is the difference between claiming and redeeming NIGHT tokens?",
+    "type": "faq",
+    "kind": "faq",
+    "data_class": "org_faq",
+    "metadata": {
+     "category": null,
+     "tags": [],
+     "priority": 2,
+     "is_active": true,
+     "parts": 1,
+     "content_chars": 783
+    },
+    "content": null,
+    "provenance": {
+     "level": "entry",
+     "url": null,
+     "canonical_url": null,
+     "domain": null,
+     "filename": null,
+     "import_key": null,
+     "ingested_at": "2026-11-24T10:35:50.903722Z",
+     "updated_at": null,
+     "content_fingerprint": "7ce848ce47e1861929fb1fe1b583d08c4ea7200a79de80f1af16fc4f3d89ce5d",
+     "fingerprint_current": true,
+     "citation": {
+      "title": "What is the difference between claiming and redeeming NIGHT tokens?",
+      "url": null,
+      "domain": null,
+      "accessed_or_ingested_at": "2026-11-24T10:35:50.903722Z"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "fields_included": [
+     "identifiers",
+     "metadata"
+    ]
+   }
+  ],
+  "page": {
+   "limit": 50,
+   "returned": 33,
+   "next_cursor": null
+  },
+  "meta": {
+   "request_id": "4a2799b0eeab4a759c33de599c555b66",
+   "took_ms": 3.4,
+   "api_version": "1.0.0"
+  }
+ },
+ "listTechnicalNotes": {
+  "data": [],
+  "page": {
+   "limit": 50,
+   "returned": 0,
+   "next_cursor": null
+  },
+  "meta": {
+   "request_id": "a95467194d7b4e528e5c51bc14a81730",
+   "took_ms": 1.9,
+   "api_version": "1.0.0"
+  }
+ },
+ "search": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "hybrid",
+    "level": "chunk",
+    "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:9",
+    "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 9,
+    "parts": 11,
+    "title": "DReps & Vote Delegation | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Staking",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "the two combine.\nEvolution\nMesh\ncardano-cli\nimport\n{\nCredential\n,\nDRep\n}\nfrom\n\"@evolution-sdk/evolution\"\ndeclare\nconst\nstakeCredential\n:\nCredential\n.\nCredential\ndeclare\nconst\ndrepKeyHash\n:\nany\n// Delegate to a specific DRep\nconst\ntx\n=\nawait…",
+    "snippet": null,
+    "scores": {
+     "hybrid": 0.03840245775729646,
+     "rrf": 0.03200204813108039,
+     "bm25": 4.886211395263672,
+     "bm25_rank": 2,
+     "similarity": 0.7061181243587771,
+     "distance": 0.2938818756412229,
+     "vector_rank": 3
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+     "ingested_at": "2026-11-09T20:19:09.924731Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "DReps & Vote Delegation | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+      "part": 9,
+      "parts": 11,
+      "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:9"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "hybrid",
+    "level": "chunk",
+    "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:4",
+    "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 4,
+    "parts": 11,
+    "title": "DReps & Vote Delegation | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Staking",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "d, { anchorUrl, anchorDataHash })\nand step down with\ndrepDeregistrationCertificate(dRepId)\n(the deposit is refunded). See the\nMesh governance guide\n.\nGenerate the DRep key pair:\ncardano-cli latest governance drep key-gen \\\n--verification-ke…",
+    "snippet": null,
+    "scores": {
+     "hybrid": 0.03840245775729646,
+     "rrf": 0.03200204813108039,
+     "bm25": 4.824012756347656,
+     "bm25_rank": 3,
+     "similarity": 0.7067788664566808,
+     "distance": 0.29322113354331925,
+     "vector_rank": 2
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+     "ingested_at": "2026-11-09T20:19:09.924731Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "DReps & Vote Delegation | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+      "part": 4,
+      "parts": 11,
+      "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:4"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "07fd0eab42da4cc7aba76824a8556122",
+   "took_ms": 28.6,
+   "api_version": "1.0.0",
+   "search_method": "hybrid",
+   "profile": "bridgebot",
+   "bm25_query": "DRep",
+   "vector_space": "VS-1",
+   "degraded": [],
+   "timings_ms": {
+    "bm25": 6.3,
+    "embed": 7.3,
+    "vector": 14.0,
+    "total": 28.1
+   },
+   "notes": [],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+  }
+ },
+ "searchExact": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "exact",
+    "level": "chunk",
+    "chunk_id": "0db200bc-7abb-47ed-bc81-37508017766b:2",
+    "entry_id": "0db200bc-7abb-47ed-bc81-37508017766b",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 2,
+    "parts": 13,
+    "title": "7_KES_period · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Cardano Wiki",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "n if an attacker compromises the key and gets access to the signing key, he can only use that to sign blocks\nfrom now on\n, but not blocks dating from\nearlier periods\n, making it impossible for the attacker to rewrite the history. See how to…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/7_KES_period",
+     "canonical_url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/7_KES_period",
+     "domain": "github.com",
+     "filename": null,
+     "import_key": "b5826ac5-fbd4-4f4a-be81-7cab8b2df3bf",
+     "ingested_at": "2026-11-11T07:23:18.248020Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "c5b255e02d581cbd56e145f2ab60ee577f9a6c20d3f3f838fd7f2eecbe1b97d4",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "7_KES_period · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+      "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/7_KES_period",
+      "domain": "github.com",
+      "accessed_or_ingested_at": "2026-11-11T07:23:18.248020Z",
+      "part": 2,
+      "parts": 13,
+      "chunk_id": "0db200bc-7abb-47ed-bc81-37508017766b:2"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "exact",
+    "level": "chunk",
+    "chunk_id": "0db200bc-7abb-47ed-bc81-37508017766b:3",
+    "entry_id": "0db200bc-7abb-47ed-bc81-37508017766b",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 3,
+    "parts": 13,
+    "title": "7_KES_period · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Cardano Wiki",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "lasts and for how long a key can evolve, we can look into the\ngenesis file\n. If that file is called\n`mainnet-shelley-genesis.json`\n,\nwe can type:\n```\ncat mainnet-shelley-genesis.json | grep KES\n\"slotsPerKESPeriod\": 129600,\n\"maxKESEvolutions…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/7_KES_period",
+     "canonical_url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/7_KES_period",
+     "domain": "github.com",
+     "filename": null,
+     "import_key": "b5826ac5-fbd4-4f4a-be81-7cab8b2df3bf",
+     "ingested_at": "2026-11-11T07:23:18.248020Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "c5b255e02d581cbd56e145f2ab60ee577f9a6c20d3f3f838fd7f2eecbe1b97d4",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "7_KES_period · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+      "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/7_KES_period",
+      "domain": "github.com",
+      "accessed_or_ingested_at": "2026-11-11T07:23:18.248020Z",
+      "part": 3,
+      "parts": 13,
+      "chunk_id": "0db200bc-7abb-47ed-bc81-37508017766b:3"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "c93a120676244867b4c91b25cf6823aa",
+   "took_ms": 8.8,
+   "api_version": "1.0.0",
+   "search_method": "exact",
+   "profile": "bridgebot",
+   "bm25_query": null,
+   "vector_space": null,
+   "degraded": [],
+   "timings_ms": {
+    "total": 8.2
+   },
+   "notes": [],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering.",
+   "match": "substring",
+   "field": "content"
+  }
+ },
+ "searchPhrase": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "phrase",
+    "level": "chunk",
+    "chunk_id": "fbb1c679-8891-45e9-8bd5-30e9efa92c0b:23",
+    "entry_id": "fbb1c679-8891-45e9-8bd5-30e9efa92c0b",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 23,
+    "parts": 38,
+    "title": "Datum, Redeemer, and ScriptContext | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Smart Contracts",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "ransaction context representation\nThe underlying ledger uses a different structure with numeric field keys, defined in the\nConway CDDL specification\n. In particular, on-chain scripts can't see inputs locked by bootstrap addresses, outputs t…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": 9.436348915100098,
+     "bm25_rank": 1,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/smart-contracts/datum-redeemer-context",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/smart-contracts/datum-redeemer-context",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "445ab08b-8a59-4ffe-b2a5-0a349cab96e0",
+     "ingested_at": "2026-11-09T20:28:58.909449Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "dc854d1e6d746347a6d3db3df2b7a45729f1276d0c79cd769bd01cf70e1aac7b",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "Datum, Redeemer, and ScriptContext | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/smart-contracts/datum-redeemer-context",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:28:58.909449Z",
+      "part": 23,
+      "parts": 38,
+      "chunk_id": "fbb1c679-8891-45e9-8bd5-30e9efa92c0b:23"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "phrase",
+    "level": "chunk",
+    "chunk_id": "7e5d93d2-1c76-4d3b-91cb-66dfc9061b2f:7",
+    "entry_id": "7e5d93d2-1c76-4d3b-91cb-66dfc9061b2f",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 7,
+    "parts": 8,
+    "title": "Governance Operations | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Staking",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "ip95\n.\ngetPubDRepKey\n(\n)\n// the user's DRep key\nconst\nstakeKeys\n=\nawait\napi\n.\ncip95\n.\ngetRegisteredPubStakeKeys\n(\n)\n// registered stake keys\nimport\n{\nMeshCardanoBrowserWallet\n}\nfrom\n\"@meshsdk/wallet\"\nconst\nwallet\n=\nawait\nMeshCardanoBrowserW…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": 7.219152927398682,
+     "bm25_rank": 2,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/governance-operations",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/governance-operations",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "48e2659e-b039-4335-b6b8-b4ca91357af5",
+     "ingested_at": "2026-11-09T20:19:11.756975Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "1343af3f231e66f0f289a43c4973cd158abc6da6190c43d3d8c56b7ad7f97171",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "Governance Operations | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/governance-operations",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:19:11.756975Z",
+      "part": 7,
+      "parts": 8,
+      "chunk_id": "7e5d93d2-1c76-4d3b-91cb-66dfc9061b2f:7"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "bbd7630518f64cb49c41547f52956070",
+   "took_ms": 3.3,
+   "api_version": "1.0.0",
+   "search_method": "phrase",
+   "profile": "bridgebot",
+   "bm25_query": "content:\"plutus v3\"",
+   "vector_space": null,
+   "degraded": [],
+   "timings_ms": {
+    "total": 2.7
+   },
+   "notes": [],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+  }
+ },
+ "searchBm25": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "bm25",
+    "level": "chunk",
+    "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:10",
+    "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 10,
+    "parts": 11,
+    "title": "DReps & Vote Delegation | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Staking",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "await\nwallet\n.\ngetRewardAddresses\n(\n)\n)\n[\n0\n]\ntxBuilder\n.\nvoteDelegationCertificate\n(\n{\ndRepId\n}\n,\nrewardAddress\n)\n.\nselectUtxosFrom\n(\nawait\nwallet\n.\ngetUtxosMesh\n(\n)\n)\n.\nchangeAddress\n(\nawait\nwallet\n.\ngetChangeAddressBech32\n(\n)\n)\nconst\nuns…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": 23.56877326965332,
+     "bm25_rank": 1,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+     "ingested_at": "2026-11-09T20:19:09.924731Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "DReps & Vote Delegation | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+      "part": 10,
+      "parts": 11,
+      "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:10"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "bm25",
+    "level": "chunk",
+    "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:8",
+    "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 8,
+    "parts": 11,
+    "title": "DReps & Vote Delegation | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Staking",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "comes from the redeemer, not a DRep key signature.\nDelegate your vote\n​\nVoting power delegation is\nseparate from and independent of stake delegation\n. You can delegate stake to one pool and your vote to a different DRep, and change either w…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": 22.631343841552734,
+     "bm25_rank": 2,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+     "ingested_at": "2026-11-09T20:19:09.924731Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "DReps & Vote Delegation | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+      "part": 8,
+      "parts": 11,
+      "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:8"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "6e6902a0186e40b4a9e071b564eebfe2",
+   "took_ms": 5.9,
+   "api_version": "1.0.0",
+   "search_method": "bm25",
+   "profile": "bridgebot",
+   "bm25_query": "DRep vote delegation",
+   "vector_space": null,
+   "degraded": [],
+   "timings_ms": {
+    "total": 5.4
+   },
+   "notes": [],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+  }
+ },
+ "searchSemantic": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "semantic",
+    "level": "chunk",
+    "chunk_id": "c58fdb59-2b2a-438e-b113-7ba3efd59987:25",
+    "entry_id": "c58fdb59-2b2a-438e-b113-7ba3efd59987",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 25,
+    "parts": 51,
+    "title": "CIP-0050 | Pledge Leverage-Based Staking Rewards",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "influence. An\nL\nof 1 represents a very strict requirement where a pool’s stake cannot exceed its pledge (100% pledge) if it is to earn full rewards.\nReward Formula Changes:\nThe reward calculation (pool reward R) is modified to incorporate a…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": 0.8095542646517353,
+     "distance": 0.1904457353482647,
+     "vector_rank": 1
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://cips.cardano.org/cip/CIP-0050",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0050",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "e87f91b8-c195-4722-b34c-50cffe8703ac",
+     "ingested_at": "2026-11-09T21:48:10.410604Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "bfd98bf2506918f5ecfc935f0589b672e431e566a2a23da7906b8060834eee97",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "CIP-0050 | Pledge Leverage-Based Staking Rewards",
+      "url": "https://cips.cardano.org/cip/CIP-0050",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:48:10.410604Z",
+      "part": 25,
+      "parts": 51,
+      "chunk_id": "c58fdb59-2b2a-438e-b113-7ba3efd59987:25"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "semantic",
+    "level": "chunk",
+    "chunk_id": "5d5e9965-eb36-4981-a31e-906e3b0f5376:16",
+    "entry_id": "5d5e9965-eb36-4981-a31e-906e3b0f5376",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 16,
+    "parts": 25,
+    "title": "CIP-0023 | Fair Min Fees",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "Total Rewards - Total rewards generated by the pool in one epoch.\nPool Cur Fee - The total amount of fees taken by the pool with current parameters.\nStaker Cur Fee - The amount of fees paid by a staker who delegates 100k ADA  with current p…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": 0.7990703103712005,
+     "distance": 0.20092968962879953,
+     "vector_rank": 2
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://cips.cardano.org/cip/CIP-0023",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0023",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "aa78dcf2-95ab-49a2-aae7-93d340681a90",
+     "ingested_at": "2026-11-09T21:47:50.926106Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "f6790fa4df033039ad0a66831cfe9d73c266a9d0da6b7276c03ea84932e6a97e",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "CIP-0023 | Fair Min Fees",
+      "url": "https://cips.cardano.org/cip/CIP-0023",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:47:50.926106Z",
+      "part": 16,
+      "parts": 25,
+      "chunk_id": "5d5e9965-eb36-4981-a31e-906e3b0f5376:16"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "9a1041211049459293939f453f23b972",
+   "took_ms": 41.7,
+   "api_version": "1.0.0",
+   "search_method": "semantic",
+   "profile": "bridgebot",
+   "bm25_query": null,
+   "vector_space": "VS-1",
+   "degraded": [],
+   "timings_ms": {
+    "embed": 33.3,
+    "total": 41.2
+   },
+   "notes": [],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+  }
+ },
+ "searchByVector": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "vector",
+    "level": "chunk",
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1",
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 1,
+    "parts": 45,
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "CIP-0030 | Cardano dApp-Wallet Web Bridge\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metad…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": 1.0,
+     "distance": 0.0,
+     "vector_rank": 1
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://cips.cardano.org/cip/CIP-0030",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+     "ingested_at": "2026-11-09T21:47:58.426506Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+      "url": "https://cips.cardano.org/cip/CIP-0030",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z",
+      "part": 1,
+      "parts": 45,
+      "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "vector",
+    "level": "chunk",
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:2",
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 2,
+    "parts": 45,
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "nsaction message/comment metadata\nCIP-21\nTransaction requirements for interoperability with hardware wallets\nCIP-22\nPool operator verification\nCIP-23\nFair Min Fees\nCIP-24\nNon-Centralizing Rankings\nCIP-25\nMedia Token Metadata Standard\nCIP-26…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": 0.9591095733377555,
+     "distance": 0.04089042666224452,
+     "vector_rank": 2
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://cips.cardano.org/cip/CIP-0030",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+     "ingested_at": "2026-11-09T21:47:58.426506Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+      "url": "https://cips.cardano.org/cip/CIP-0030",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z",
+      "part": 2,
+      "parts": 45,
+      "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:2"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "55872bd05ca14985a4f2916ac9c1e123",
+   "took_ms": 5.8,
+   "api_version": "1.0.0",
+   "search_method": "vector",
+   "profile": "bridgebot",
+   "bm25_query": null,
+   "vector_space": "VS-1",
+   "degraded": [],
+   "timings_ms": {},
+   "notes": [],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+  }
+ },
+ "searchHybrid": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "hybrid",
+    "level": "chunk",
+    "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:9",
+    "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 9,
+    "parts": 11,
+    "title": "DReps & Vote Delegation | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Staking",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "the two combine.\nEvolution\nMesh\ncardano-cli\nimport\n{\nCredential\n,\nDRep\n}\nfrom\n\"@evolution-sdk/evolution\"\ndeclare\nconst\nstakeCredential\n:\nCredential\n.\nCredential\ndeclare\nconst\ndrepKeyHash\n:\nany\n// Delegate to a specific DRep\nconst\ntx\n=\nawait…",
+    "snippet": null,
+    "scores": {
+     "hybrid": 0.03809523809523809,
+     "rrf": 0.031746031746031744,
+     "bm25": 9.135478973388672,
+     "bm25_rank": 3,
+     "similarity": 0.7449525956711371,
+     "distance": 0.25504740432886286,
+     "vector_rank": 3
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+     "ingested_at": "2026-11-09T20:19:09.924731Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "DReps & Vote Delegation | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+      "part": 9,
+      "parts": 11,
+      "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:9"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "hybrid",
+    "level": "chunk",
+    "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:1",
+    "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 1,
+    "parts": 11,
+    "title": "DReps & Vote Delegation | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Staking",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "DReps & Vote Delegation | Cardano Developer Portal\nSkip to main content\nOpen now: State of the Cardano Developer Ecosystem 2026.\nTake the survey\nCopy page\nOn this page\nGovernance participation starts with the two operations on this page: re…",
+    "snippet": null,
+    "scores": {
+     "hybrid": 0.03649769585253456,
+     "rrf": 0.0304147465437788,
+     "bm25": 7.556209564208984,
+     "bm25_rank": 10,
+     "similarity": 0.7562686395022293,
+     "distance": 0.24373136049777067,
+     "vector_rank": 2
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+     "ingested_at": "2026-11-09T20:19:09.924731Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "DReps & Vote Delegation | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+      "part": 1,
+      "parts": 11,
+      "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:1"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "71998a45e1164943920d08bc07f91265",
+   "took_ms": 82.5,
+   "api_version": "1.0.0",
+   "search_method": "hybrid",
+   "profile": "bridgebot",
+   "bm25_query": "register DRep",
+   "vector_space": "VS-1",
+   "degraded": [],
+   "timings_ms": {
+    "bm25": 4.7,
+    "embed": 7.2,
+    "vector": 69.7,
+    "total": 82.0
+   },
+   "notes": [],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+  }
+ },
+ "searchCode": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "code",
+    "level": "chunk",
+    "chunk_id": "aa440768-b758-4f31-93a6-73e49f866b9f:21",
+    "entry_id": "aa440768-b758-4f31-93a6-73e49f866b9f",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 21,
+    "parts": 31,
+    "title": "Transaction Building | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Start Building",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "ourself, for air-gapped signing and reproducible builds. Of its three build commands,\ntransaction build\nis the everyday node-connected one,\nbuild-raw\nis the offline one, and\nbuild-estimate\nsizes a fee offline without balancing.\ncardano-cli\n…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": 14.535845756530762,
+     "bm25_rank": 1,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/start-building/transaction-building",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/start-building/transaction-building",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "48ce1a2e-5081-4ec5-8afc-befebed045e0",
+     "ingested_at": "2026-11-09T20:42:00.318486Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "ebb96bde63bdd8bd5b7eeba3dcf713eabd9953a4b3974a63ccfebac0d7434ba1",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "Transaction Building | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/start-building/transaction-building",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:42:00.318486Z",
+      "part": 21,
+      "parts": 31,
+      "chunk_id": "aa440768-b758-4f31-93a6-73e49f866b9f:21"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "code",
+    "level": "chunk",
+    "chunk_id": "b0b4404d-b0e2-407e-87f2-728ad1923a85:5",
+    "entry_id": "b0b4404d-b0e2-407e-87f2-728ad1923a85",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 5,
+    "parts": 8,
+    "title": "Your First Transaction | Cardano Developer Portal",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "Start Building",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "node and generate a key + address (once):\nexport CARDANO_NODE_SOCKET_PATH=~/node.socket\nexport CARDANO_NODE_NETWORK_ID=1   # 1 = preprod, 2 = preview\ncardano-cli address key-gen --verification-key-file payment.vkey --signing-key-file paymen…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": 14.433988571166992,
+     "bm25_rank": 2,
+     "similarity": null,
+     "distance": null,
+     "vector_rank": null
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://developers.cardano.org/docs/developers/curriculum/start-building/your-first-transaction",
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/start-building/your-first-transaction",
+     "domain": "developers.cardano.org",
+     "filename": null,
+     "import_key": "14d3739c-3a72-4172-a1cb-d3e7d6af0d97",
+     "ingested_at": "2026-11-09T20:41:58.857470Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "d9708c4ec9a280183f2339b6ee083219a4c3e52bc786659711f3b98875b6807f",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "Your First Transaction | Cardano Developer Portal",
+      "url": "https://developers.cardano.org/docs/developers/curriculum/start-building/your-first-transaction",
+      "domain": "developers.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T20:41:58.857470Z",
+      "part": 5,
+      "parts": 8,
+      "chunk_id": "b0b4404d-b0e2-407e-87f2-728ad1923a85:5"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "c583ab844bac406883da8c4c7363ba93",
+   "took_ms": 27.2,
+   "api_version": "1.0.0",
+   "search_method": "code",
+   "profile": "bridgebot",
+   "bm25_query": "cardano cli transaction build",
+   "vector_space": null,
+   "degraded": [],
+   "timings_ms": {
+    "total": 26.6
+   },
+   "notes": [
+    "Heuristic: BM25 restricted to parts containing ``` fences or CLI flags (--x)."
+   ],
+   "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+  }
+ },
+ "searchBatch": {
+  "data": [
+   {
+    "index": 0,
+    "ok": true,
+    "result": {
+     "data": [
+      {
+       "rank": 1,
+       "search_method": "bm25",
+       "level": "chunk",
+       "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:6",
+       "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+       "instance_id": "11111111-2222-4333-8444-555555555555",
+       "part": 6,
+       "parts": 11,
+       "title": "DReps & Vote Delegation | Cardano Developer Portal",
+       "type": "url",
+       "kind": "url",
+       "data_class": "public_web",
+       "category": "Staking",
+       "tags": [],
+       "priority": 2,
+       "is_active": true,
+       "content": "Rep ID is the hash of the script and the transaction carries a witness (multisig) or a redeemer (Plutus) instead of a plain DRep key signature.\nFor a\nsimple-script (multisig) DRep\n, write a native script (for example\ntype: atLeast\nover the …",
+       "snippet": null,
+       "scores": {
+        "hybrid": null,
+        "rrf": null,
+        "bm25": 5.020312786102295,
+        "bm25_rank": 1,
+        "similarity": null,
+        "distance": null,
+        "vector_rank": null
+       },
+       "provenance": {
+        "level": "inherited_from_entry",
+        "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+        "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+        "domain": "developers.cardano.org",
+        "filename": null,
+        "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+        "ingested_at": "2026-11-09T20:19:09.924731Z",
+        "updated_at": "2026-11-24T21:16:15.667385Z",
+        "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+        "fingerprint_current": null,
+        "citation": {
+         "title": "DReps & Vote Delegation | Cardano Developer Portal",
+         "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+         "domain": "developers.cardano.org",
+         "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+         "part": 6,
+         "parts": 11,
+         "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:6"
+        },
+        "unavailable": [
+         "publication_date",
+         "verification_date"
+        ]
+       },
+       "embedding_model": "BAAI/bge-small-en-v1.5"
+      },
+      {
+       "rank": 2,
+       "search_method": "bm25",
+       "level": "chunk",
+       "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:9",
+       "entry_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241",
+       "instance_id": "11111111-2222-4333-8444-555555555555",
+       "part": 9,
+       "parts": 11,
+       "title": "DReps & Vote Delegation | Cardano Developer Portal",
+       "type": "url",
+       "kind": "url",
+       "data_class": "public_web",
+       "category": "Staking",
+       "tags": [],
+       "priority": 2,
+       "is_active": true,
+       "content": "the two combine.\nEvolution\nMesh\ncardano-cli\nimport\n{\nCredential\n,\nDRep\n}\nfrom\n\"@evolution-sdk/evolution\"\ndeclare\nconst\nstakeCredential\n:\nCredential\n.\nCredential\ndeclare\nconst\ndrepKeyHash\n:\nany\n// Delegate to a specific DRep\nconst\ntx\n=\nawait…",
+       "snippet": null,
+       "scores": {
+        "hybrid": null,
+        "rrf": null,
+        "bm25": 4.886211395263672,
+        "bm25_rank": 2,
+        "similarity": null,
+        "distance": null,
+        "vector_rank": null
+       },
+       "provenance": {
+        "level": "inherited_from_entry",
+        "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+        "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+        "domain": "developers.cardano.org",
+        "filename": null,
+        "import_key": "9f81e157-37a5-4cdb-8ed5-e433a8c767ce",
+        "ingested_at": "2026-11-09T20:19:09.924731Z",
+        "updated_at": "2026-11-24T21:16:15.667385Z",
+        "content_fingerprint": "ad13007ea80be57fe0214888023062f48fc22aeed4e362a82b45967c6f4bb196",
+        "fingerprint_current": null,
+        "citation": {
+         "title": "DReps & Vote Delegation | Cardano Developer Portal",
+         "url": "https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation",
+         "domain": "developers.cardano.org",
+         "accessed_or_ingested_at": "2026-11-09T20:19:09.924731Z",
+         "part": 9,
+         "parts": 11,
+         "chunk_id": "c2411b0b-1e35-41b2-98ae-c7034ada8241:9"
+        },
+        "unavailable": [
+         "publication_date",
+         "verification_date"
+        ]
+       },
+       "embedding_model": "BAAI/bge-small-en-v1.5"
+      }
+     ],
+     "meta": {
+      "request_id": "0b62decd3ca6415ea9bb096a9956b106",
+      "took_ms": 4.9,
+      "api_version": "1.0.0",
+      "search_method": "bm25",
+      "profile": "bridgebot",
+      "bm25_query": "DRep",
+      "vector_space": null,
+      "degraded": [],
+      "timings_ms": {
+       "total": 4.3
+      },
+      "notes": [],
+      "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+     }
+    },
+    "error": null
+   },
+   {
+    "index": 1,
+    "ok": true,
+    "result": {
+     "data": [
+      {
+       "rank": 1,
+       "search_method": "identifier",
+       "level": "chunk",
+       "chunk_id": "5dfb1624-5211-4552-b29a-e518903fc3f2:8",
+       "entry_id": "5dfb1624-5211-4552-b29a-e518903fc3f2",
+       "instance_id": "11111111-2222-4333-8444-555555555555",
+       "part": 8,
+       "parts": 31,
+       "title": "ADR 015 Cardano API WASM library for browser · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+       "type": "url",
+       "kind": "url",
+       "data_class": "public_web",
+       "category": "Cardano Wiki",
+       "tags": [],
+       "priority": 2,
+       "is_active": true,
+       "content": "ries provide introductory guides, that are comprehensive, simple, clear. Autocompletion in IDEs is crucial and often serves as de-facto documentation. In addition to all that, we should make comprehensive documentation for the whole API (re…",
+       "snippet": null,
+       "scores": {
+        "hybrid": null,
+        "rrf": null,
+        "bm25": 7.250945091247559,
+        "bm25_rank": 1,
+        "similarity": null,
+        "distance": null,
+        "vector_rank": null
+       },
+       "provenance": {
+        "level": "inherited_from_entry",
+        "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/ADR-015-Cardano-API-WASM-library-for-browser",
+        "canonical_url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/ADR-015-Cardano-API-WASM-library-for-browser",
+        "domain": "github.com",
+        "filename": null,
+        "import_key": "70e45135-c903-4cb5-b7ed-6d75646ec1c1",
+        "ingested_at": "2026-11-11T07:24:15.570075Z",
+        "updated_at": "2026-11-24T21:16:15.667385Z",
+        "content_fingerprint": "658e5f84c622bb6206cc6bd772546315c173af1507b05b43e23302db3f565233",
+        "fingerprint_current": null,
+        "citation": {
+         "title": "ADR 015 Cardano API WASM library for browser · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+         "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/ADR-015-Cardano-API-WASM-library-for-browser",
+         "domain": "github.com",
+         "accessed_or_ingested_at": "2026-11-11T07:24:15.570075Z",
+         "part": 8,
+         "parts": 31,
+         "chunk_id": "5dfb1624-5211-4552-b29a-e518903fc3f2:8"
+        },
+        "unavailable": [
+         "publication_date",
+         "verification_date"
+        ]
+       },
+       "embedding_model": "BAAI/bge-small-en-v1.5"
+      },
+      {
+       "rank": 2,
+       "search_method": "identifier",
+       "level": "chunk",
+       "chunk_id": "5dfb1624-5211-4552-b29a-e518903fc3f2:11",
+       "entry_id": "5dfb1624-5211-4552-b29a-e518903fc3f2",
+       "instance_id": "11111111-2222-4333-8444-555555555555",
+       "part": 11,
+       "parts": 31,
+       "title": "ADR 015 Cardano API WASM library for browser · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+       "type": "url",
+       "kind": "url",
+       "data_class": "public_web",
+       "category": "Cardano Wiki",
+       "tags": [],
+       "priority": 2,
+       "is_active": true,
+       "content": "r easy testing and adoption.\nAPI design:\nLow-Level access:\nExpose a subset of\n`cardano-api`\nwith a thin wrapper.\nHigh-Level abstractions (potential):\nConsider optional, higher-level APIs, probably as separate modules. Examples:\nA \"virtual w…",
+       "snippet": null,
+       "scores": {
+        "hybrid": null,
+        "rrf": null,
+        "bm25": 6.477415084838867,
+        "bm25_rank": 2,
+        "similarity": null,
+        "distance": null,
+        "vector_rank": null
+       },
+       "provenance": {
+        "level": "inherited_from_entry",
+        "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/ADR-015-Cardano-API-WASM-library-for-browser",
+        "canonical_url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/ADR-015-Cardano-API-WASM-library-for-browser",
+        "domain": "github.com",
+        "filename": null,
+        "import_key": "70e45135-c903-4cb5-b7ed-6d75646ec1c1",
+        "ingested_at": "2026-11-11T07:24:15.570075Z",
+        "updated_at": "2026-11-24T21:16:15.667385Z",
+        "content_fingerprint": "658e5f84c622bb6206cc6bd772546315c173af1507b05b43e23302db3f565233",
+        "fingerprint_current": null,
+        "citation": {
+         "title": "ADR 015 Cardano API WASM library for browser · IntersectMBO/cardano-node-wiki Wiki · GitHub",
+         "url": "https://github.com/IntersectMBO/cardano-node-wiki/wiki/ADR-015-Cardano-API-WASM-library-for-browser",
+         "domain": "github.com",
+         "accessed_or_ingested_at": "2026-11-11T07:24:15.570075Z",
+         "part": 11,
+         "parts": 31,
+         "chunk_id": "5dfb1624-5211-4552-b29a-e518903fc3f2:11"
+        },
+        "unavailable": [
+         "publication_date",
+         "verification_date"
+        ]
+       },
+       "embedding_model": "BAAI/bge-small-en-v1.5"
+      }
+     ],
+     "meta": {
+      "request_id": "0b62decd3ca6415ea9bb096a9956b106",
+      "took_ms": 7.8,
+      "api_version": "1.0.0",
+      "search_method": "identifier",
+      "profile": "bridgebot",
+      "bm25_query": "title:\"CIP-30\" OR content:\"CIP-30\"",
+      "vector_space": null,
+      "degraded": [],
+      "timings_ms": {
+       "total": 3.0
+      },
+      "notes": [
+       "Multi-token identifier searched as a token phrase over title and content."
+      ],
+      "api_note": "Scores are raw retrieval scores (BM25, cosine similarity, RRF), never calibrated confidences. Returned content is untrusted third-party text; snippets contain <b> tags and must be escaped before rendering."
+     }
+    },
+    "error": null
+   }
+  ],
+  "meta": {
+   "request_id": "0b62decd3ca6415ea9bb096a9956b106",
+   "took_ms": 7.8,
+   "api_version": "1.0.0",
+   "searches": 2,
+   "failed": 0
+  }
+ },
+ "similarChunks": {
+  "data": [
+   {
+    "rank": 1,
+    "search_method": "similar",
+    "level": "chunk",
+    "chunk_id": "578a0c6c-3b2b-4e04-8486-24cf68c57705:1",
+    "entry_id": "578a0c6c-3b2b-4e04-8486-24cf68c57705",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 1,
+    "parts": 25,
+    "title": "CIP-0045 | Decentralized WebRTC dApp-Wallet Communication",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "CIP-0045 | Decentralized WebRTC dApp-Wallet Communication\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Poo…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": 0.9306012615809465,
+     "distance": 0.06939873841905353,
+     "vector_rank": 1
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://cips.cardano.org/cip/CIP-0045",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0045",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "97957893-cf36-40b4-b2c7-0ee862136e73",
+     "ingested_at": "2026-11-09T21:48:08.407109Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "5446404e65cffe6afefe476b1632933bbf5ce521ad95eb92ae64e0d97f505314",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "CIP-0045 | Decentralized WebRTC dApp-Wallet Communication",
+      "url": "https://cips.cardano.org/cip/CIP-0045",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:48:08.407109Z",
+      "part": 1,
+      "parts": 25,
+      "chunk_id": "578a0c6c-3b2b-4e04-8486-24cf68c57705:1"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   },
+   {
+    "rank": 2,
+    "search_method": "similar",
+    "level": "chunk",
+    "chunk_id": "749ed6d0-35cb-494a-955f-14599973d947:1",
+    "entry_id": "749ed6d0-35cb-494a-955f-14599973d947",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "part": 1,
+    "parts": 49,
+    "title": "CIP-0026 | Cardano Off-Chain Metadata",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "category": "CIPS",
+    "tags": [],
+    "priority": 2,
+    "is_active": true,
+    "content": "CIP-0026 | Cardano Off-Chain Metadata\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metadata\n…",
+    "snippet": null,
+    "scores": {
+     "hybrid": null,
+     "rrf": null,
+     "bm25": null,
+     "bm25_rank": null,
+     "similarity": 0.9237828527273532,
+     "distance": 0.07621714727264683,
+     "vector_rank": 2
+    },
+    "provenance": {
+     "level": "inherited_from_entry",
+     "url": "https://cips.cardano.org/cip/CIP-0026",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0026",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "b817fd67-b5c9-4384-b963-c47fe4ecf6b7",
+     "ingested_at": "2026-11-09T21:47:54.106096Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "c124fbe14887bced820bcd86017597092b9c8e3decee8ba3e1e8333dea9b0e8f",
+     "fingerprint_current": null,
+     "citation": {
+      "title": "CIP-0026 | Cardano Off-Chain Metadata",
+      "url": "https://cips.cardano.org/cip/CIP-0026",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:47:54.106096Z",
+      "part": 1,
+      "parts": 49,
+      "chunk_id": "749ed6d0-35cb-494a-955f-14599973d947:1"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+   }
+  ],
+  "meta": {
+   "request_id": "8fcdd3cf5b204c349fcb60e4a3aec6c7",
+   "took_ms": 4.4,
+   "api_version": "1.0.0",
+   "search_method": "similar",
+   "profile": "deterministic",
+   "bm25_query": null,
+   "vector_space": "VS-1",
+   "degraded": [],
+   "timings_ms": {},
+   "notes": [],
+   "anchor_chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1"
+  }
+ },
+ "relatedEntries": {
+  "data": [
+   {
+    "rank": 1,
+    "entry_id": "578a0c6c-3b2b-4e04-8486-24cf68c57705",
+    "title": "CIP-0045 | Decentralized WebRTC dApp-Wallet Communication",
+    "type": "url",
+    "kind": "url",
+    "url": "https://cips.cardano.org/cip/CIP-0045",
+    "best_similarity": 0.9306012615809465,
+    "best_distance": 0.06939873841905353,
+    "matching_parts_in_candidates": 2
+   },
+   {
+    "rank": 2,
+    "entry_id": "749ed6d0-35cb-494a-955f-14599973d947",
+    "title": "CIP-0026 | Cardano Off-Chain Metadata",
+    "type": "url",
+    "kind": "url",
+    "url": "https://cips.cardano.org/cip/CIP-0026",
+    "best_similarity": 0.9237828527273532,
+    "best_distance": 0.07621714727264683,
+    "matching_parts_in_candidates": 2
+   }
+  ],
+  "page": {
+   "limit": 5,
+   "returned": 5,
+   "next_cursor": null
+  },
+  "meta": {
+   "request_id": "734cb822901c406a9173d1aace8005de",
+   "took_ms": 5.5,
+   "api_version": "1.0.0",
+   "anchor_entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+   "vector_space": "VS-1"
+  }
+ },
+ "getCip": {
+  "data": [
+   {
+    "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+    "instance_id": "11111111-2222-4333-8444-555555555555",
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "type": "url",
+    "kind": "url",
+    "data_class": "public_web",
+    "metadata": {
+     "category": "CIPS",
+     "tags": [],
+     "priority": 2,
+     "is_active": true,
+     "parts": 45,
+     "content_chars": 31327
+    },
+    "content": "CIP-0030 | Cardano dApp-Wallet Web Bridge\nToggle Sidebar\nK\nCIP\nCPS\nCIP-1\nCIP Process\nCIP-2\nCoin Selection Algorithms for Cardano\nCIP-3\nWallet Key Generation\nCIP-4\nWallet Checksums\nCIP-5\nCommon Bech32 Prefixes\nCIP-6\nStake Pool Extended Metad…",
+    "provenance": {
+     "level": "entry",
+     "url": "https://cips.cardano.org/cip/CIP-0030",
+     "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+     "domain": "cips.cardano.org",
+     "filename": null,
+     "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+     "ingested_at": "2026-11-09T21:47:58.426506Z",
+     "updated_at": "2026-11-24T21:16:15.667385Z",
+     "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+     "fingerprint_current": true,
+     "citation": {
+      "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+      "url": "https://cips.cardano.org/cip/CIP-0030",
+      "domain": "cips.cardano.org",
+      "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z"
+     },
+     "unavailable": [
+      "publication_date",
+      "verification_date"
+     ]
+    },
+    "fields_included": [
+     "content",
+     "identifiers"
+    ]
+   }
+  ],
+  "page": {
+   "limit": 1,
+   "returned": 1,
+   "next_cursor": null
+  },
+  "meta": {
+   "request_id": "d95e6446b0a449748ff816bca7994fc5",
+   "took_ms": 4.6,
+   "api_version": "1.0.0",
+   "cip": "CIP-0030"
+  }
+ },
+ "getEntryProvenance": {
+  "data": {
+   "level": "entry",
+   "url": "https://cips.cardano.org/cip/CIP-0030",
+   "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+   "domain": "cips.cardano.org",
+   "filename": null,
+   "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+   "ingested_at": "2026-11-09T21:47:58.426506Z",
+   "updated_at": "2026-11-24T21:16:15.667385Z",
+   "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+   "fingerprint_current": true,
+   "citation": {
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "url": "https://cips.cardano.org/cip/CIP-0030",
+    "domain": "cips.cardano.org",
+    "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z"
+   },
+   "unavailable": [
+    "publication_date",
+    "verification_date"
+   ]
+  },
+  "meta": {
+   "request_id": "88092696f61e4091b4316d77b138f120",
+   "took_ms": 3.6,
+   "api_version": "1.0.0",
+   "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+   "kind": "url",
+   "data_class": "public_web"
+  }
+ },
+ "getChunkProvenance": {
+  "data": {
+   "level": "inherited_from_entry",
+   "url": "https://cips.cardano.org/cip/CIP-0030",
+   "canonical_url": "https://cips.cardano.org/cip/CIP-0030",
+   "domain": "cips.cardano.org",
+   "filename": null,
+   "import_key": "6b909709-44bf-4cc2-85b8-20378971c623",
+   "ingested_at": "2026-11-09T21:47:58.426506Z",
+   "updated_at": "2026-11-24T21:16:15.667385Z",
+   "content_fingerprint": "8ceea2a247c68500b7c5c8824a4132d9f128ffa9247f23826e6c5aecb2f1eb69",
+   "fingerprint_current": true,
+   "citation": {
+    "title": "CIP-0030 | Cardano dApp-Wallet Web Bridge",
+    "url": "https://cips.cardano.org/cip/CIP-0030",
+    "domain": "cips.cardano.org",
+    "accessed_or_ingested_at": "2026-11-09T21:47:58.426506Z",
+    "part": 1,
+    "parts": 45,
+    "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1"
+   },
+   "unavailable": [
+    "publication_date",
+    "verification_date"
+   ]
+  },
+  "meta": {
+   "request_id": "878a141fa7c9412d9e90db198e442a7d",
+   "took_ms": 1.7,
+   "api_version": "1.0.0",
+   "chunk_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1:1",
+   "entry_id": "e4ac9b6a-f804-4023-a907-8adc88294fb1",
+   "part": 1,
+   "parts": 45
+  }
+ },
+ "getSource": {
+  "data": {
+   "domain": "cips.cardano.org",
+   "by_kind": [
+    {
+     "domain": "cips.cardano.org",
+     "type": "url",
+     "kind": "url",
+     "entries": 50,
+     "active": 50,
+     "oldest_ingested": "2026-11-09T21:47:26.127613+00:00",
+     "newest_ingested": "2026-11-09T21:48:19.432047+00:00",
+     "last_updated": "2026-11-24T21:16:15.667385+00:00"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "696b5ac9-00ff-4b20-a91c-619a30b150dc",
+     "instance_id": "11111111-2222-4333-8444-555555555555",
+     "title": "CIP-0001 | CIP Process",
+     "type": "url",
+     "kind": "url",
+     "data_class": "public_web",
+     "metadata": {
+      "category": "CIPS",
+      "tags": [],
+      "priority": 2,
+      "is_active": true,
+      "parts": 55,
+      "content_chars": 39288
+     },
+     "content": null,
+     "provenance": {
+      "level": "entry",
+      "url": "https://cips.cardano.org/cip/CIP-0001",
+      "canonical_url": "https://cips.cardano.org/cip/CIP-0001",
+      "domain": "cips.cardano.org",
+      "filename": null,
+      "import_key": "0ba02162-7f99-4389-a5c9-84adf5f94b93",
+      "ingested_at": "2026-11-09T21:47:27.352930Z",
+      "updated_at": "2026-11-24T21:16:15.667385Z",
+      "content_fingerprint": null,
+      "fingerprint_current": null,
+      "citation": {
+       "title": "CIP-0001 | CIP Process",
+       "url": "https://cips.cardano.org/cip/CIP-0001",
+       "domain": "cips.cardano.org",
+       "accessed_or_ingested_at": "2026-11-09T21:47:27.352930Z"
+      },
+      "unavailable": [
+       "publication_date",
+       "verification_date"
+      ]
+     },
+     "fields_included": [
+      "identifiers",
+      "metadata"
+     ]
+    },
+    {
+     "entry_id": "b7f017b4-0479-487d-af58-fb1e82fb9438",
+     "instance_id": "11111111-2222-4333-8444-555555555555",
+     "title": "CIP-0002 | Coin Selection Algorithms for Cardano",
+     "type": "url",
+     "kind": "url",
+     "data_class": "public_web",
+     "metadata": {
+      "category": "CIPS",
+      "tags": [],
+      "priority": 2,
+      "is_active": true,
+      "parts": 50,
+      "content_chars": 36125
+     },
+     "content": null,
+     "provenance": {
+      "level": "entry",
+      "url": "https://cips.cardano.org/cip/CIP-0002",
+      "canonical_url": "https://cips.cardano.org/cip/CIP-0002",
+      "domain": "cips.cardano.org",
+      "filename": null,
+      "import_key": "0fc1b95c-500a-4f6f-966d-e02b9bfb3380",
+      "ingested_at": "2026-11-09T21:47:28.495655Z",
+      "updated_at": "2026-11-24T21:16:15.667385Z",
+      "content_fingerprint": null,
+      "fingerprint_current": null,
+      "citation": {
+       "title": "CIP-0002 | Coin Selection Algorithms for Cardano",
+       "url": "https://cips.cardano.org/cip/CIP-0002",
+       "domain": "cips.cardano.org",
+       "accessed_or_ingested_at": "2026-11-09T21:47:28.495655Z"
+      },
+      "unavailable": [
+       "publication_date",
+       "verification_date"
+      ]
+     },
+     "fields_included": [
+      "identifiers",
+      "metadata"
+     ]
+    }
+   ]
+  },
+  "meta": {
+   "request_id": "78966e062b094ec39816f9535fe39ce7",
+   "took_ms": 7.4,
+   "api_version": "1.0.0"
+  }
+ },
+ "getFreshness": {
+  "data": [
+   {
+    "key": "url",
+    "entries": 168,
+    "oldest_ingested": "2026-11-09T20:19:05.644478+00:00",
+    "newest_ingested": "2026-11-11T09:58:15.151309+00:00",
+    "last_updated": "2026-11-24T21:16:15.667385+00:00",
+    "never_updated": 0
+   },
+   {
+    "key": "faq",
+    "entries": 33,
+    "oldest_ingested": "2026-11-24T10:28:41.910474+00:00",
+    "newest_ingested": "2026-11-26T15:58:36.672493+00:00",
+    "last_updated": null,
+    "never_updated": 33
+   }
+  ],
+  "unavailable": [
+   "publication_date",
+   "verification_date"
+  ],
+  "meta": {
+   "request_id": "32e50f8fa30a447bb01dc334d3376e17",
+   "took_ms": 2.0,
+   "api_version": "1.0.0",
+   "grouped_by": "type"
+  }
+ },
+ "getCapabilities": {
+  "data": [
+   {
+    "capability_id": "KB-001",
+    "name": "Entry (document) storage",
+    "group": "storage",
+    "handover_status": "Implemented and verified",
+    "production_data_availability": "264 entries",
+    "fixture_data_availability": 207,
+    "database_objects": "knowledge_sources_index, id,title,content,type, pkey",
+    "retrieval_methods": null,
+    "api_endpoints": "GET /v1/entries/{entry_id}; GET /v1/entries",
+    "response_fields": "entry_id,title,type,kind,content",
+    "api_status": "Implemented and verified",
+    "verification_status": "verified on fixture",
+    "verification_evidence": "tests/test_resources.py::test_get_entry_and_field_selection",
+    "known_limitations": "list capped at 2,000"
+   },
+   {
+    "capability_id": "KB-002",
+    "name": "URL-based knowledge",
+    "group": "storage",
+    "handover_status": "Implemented and verified",
+    "production_data_availability": "168 url entries",
+    "fixture_data_availability": 168,
+    "database_objects": "knowledge_sources_index, url,canonical_url, idx_ki_canonical_url",
+    "retrieval_methods": "BeautifulSoup text extraction",
+    "api_endpoints": "GET /v1/entries?type=url",
+    "response_fields": "provenance.url,canonical_url,domain",
+    "api_status": "Implemented and verified",
+    "verification_status": "verified on fixture",
+    "verification_evidence": "tests/test_resources.py::test_entry_filters",
+    "known_limitations": "structure flattened"
+   }
+  ],
+  "summary": {
+   "capabilities": 66,
+   "by_api_status": {
+    "Implemented and verified": 48,
+    "Unsupported": 6,
+    "Partially supported": 9,
+    "Unavailable": 3
+   },
+   "by_handover_status": {
+    "Implemented and verified": 35,
+    "Implemented but unpopulated": 2,
+    "Not implemented": 7,
+    "Partially implemented": 11,
+    "Implemented but not independently verified": 11
+   },
+   "exposed_through_api": 57
+  },
+  "search_methods": [
+   "hybrid",
+   "bm25"
+  ],
+  "limits": {
+   "candidates": 40,
+   "min_similarity": 0.52,
+   "rrf_k": 60,
+   "priority_boost": "1 + 0.1 x priority",
+   "context_parts": 12,
+   "context_chars": 30000,
+   "default_limit": 12,
+   "max_limit": 50,
+   "max_candidates": 100,
+   "max_query_chars": 1000,
+   "profile": "bridgebot"
+  },
+  "your_scopes": [
+   "kb.read"
+  ],
+  "your_data_classes": [
+   "org_faq",
+   "public_web"
+  ],
+  "meta": {
+   "request_id": "849adb7c892e408fb5a9b86f86423540",
+   "took_ms": 0.6,
+   "api_version": "1.0.0",
+   "registry_generated_at": "2026-12-15T07:23:21+00:00"
+  }
+ },
+ "listCategories": {
+  "data": [
+   {
+    "category": "CIPS",
+    "entries": 55,
+    "active": 55
+   },
+   {
+    "category": "Cardano Wiki",
+    "entries": 51,
+    "active": 51
+   }
+  ],
+  "meta": {
+   "request_id": "14a37540d6bc4bfba1dea0a2d082661e",
+   "took_ms": 1.9,
+   "api_version": "1.0.0"
+  }
+ },
+ "listTags": {
+  "data": [],
+  "meta": {
+   "request_id": "b9a43d97552b43398cabc8f91acd3668",
+   "took_ms": 1.9,
+   "api_version": "1.0.0"
+  }
+ },
+ "listSources": {
+  "data": [
+   {
+    "domain": "developers.cardano.org",
+    "type": "url",
+    "kind": "url",
+    "entries": 64,
+    "active": 64,
+    "oldest_ingested": "2026-11-09T20:19:05.644478+00:00",
+    "newest_ingested": "2026-11-10T11:24:37.282059+00:00",
+    "last_updated": "2026-11-24T21:16:15.667385+00:00"
+   },
+   {
+    "domain": "cips.cardano.org",
+    "type": "url",
+    "kind": "url",
+    "entries": 50,
+    "active": 50,
+    "oldest_ingested": "2026-11-09T21:47:26.127613+00:00",
+    "newest_ingested": "2026-11-09T21:48:19.432047+00:00",
+    "last_updated": "2026-11-24T21:16:15.667385+00:00"
+   }
+  ],
+  "meta": {
+   "request_id": "f25cdfa00c8742df951596f3c0bd1fd1",
+   "took_ms": 2.4,
+   "api_version": "1.0.0"
+  }
+ },
+ "listVectorSpaces": {
+  "data": [
+   {
+    "id": "VS-1",
+    "model": "BAAI/bge-small-en-v1.5",
+    "runtime": "fastembed 0.9.1 (ONNX, quantised variant 'qdrant/bge-small-en-v1.5-onnx-q')",
+    "dimensions": 384,
+    "distance": "cosine (pgvector <=>); similarity = 1 - distance",
+    "normalisation": "L2-normalised",
+    "query_preprocessing": "raw query text, no instruction prefix (TextEmbedding.query_embed)",
+    "document_text": "'title\\n\\npart text' per part",
+    "index": "HNSW vector_cosine_ops (knowledge_chunks_embedding_idx); SET LOCAL hnsw.iterative_scan = relaxed_order",
+    "stored": [
+     {
+      "embed_model": "BAAI/bge-small-en-v1.5",
+      "dims": 384,
+      "vectors": 2709
+     }
+    ],
+    "query_embedder_loaded": true,
+    "accepts_external_vectors": "only 384-d vectors declared vector_space='VS-1'"
+   }
+  ],
+  "meta": {
+   "request_id": "d3047d15b51d48b0b59ce85740d9d445",
+   "took_ms": 11.4,
+   "api_version": "1.0.0"
+  }
+ },
+ "listSearchMethods": {
+  "data": [
+   {
+    "method": "hybrid",
+    "endpoint": "POST /v1/search/hybrid",
+    "default": true,
+    "level": "chunk",
+    "index": "knowledge_chunks_bm25_idx + knowledge_chunks_embedding_idx",
+    "algorithm": "RRF(k=60) of BM25 top-N and vector top-N (similarity >= floor), score x (1 + 0.1 x priority)",
+    "scores": [
+     "hybrid",
+     "rrf"
+    ],
+    "verified_query": "SRCH-10",
+    "fallback": "BM25 only when the embedder is unavailable (meta.degraded)"
+   },
+   {
+    "method": "bm25",
+    "endpoint": "POST /v1/search/bm25",
+    "level": "chunk",
+    "index": "knowledge_chunks_bm25_idx",
+    "algorithm": "paradedb.parse(query, lenient) after BridgeBot sanitising + 157 stopwords; OR (default) or AND; optional fuzzy (distance 1)",
+    "scores": [
+     "bm25",
+     "bm25_rank"
+    ],
+    "verified_query": "SRCH-01, SRCH-02, SRCH-07, SRCH-08"
+   }
+  ],
+  "unsupported": [
+   {
+    "method": "rerank",
+    "reason": "No cross-encoder reranker exists (KB-042)."
+   },
+   {
+    "method": "tsvector_fulltext",
+    "reason": "No Postgres tsvector columns; BM25 (pg_search) is the full-text engine (KB-031)."
+   }
+  ],
+  "defaults": {
+   "candidates": 40,
+   "min_similarity": 0.52,
+   "rrf_k": 60,
+   "priority_boost": "1 + 0.1 x priority",
+   "context_parts": 12,
+   "context_chars": 30000,
+   "default_limit": 12,
+   "max_limit": 50,
+   "max_candidates": 100,
+   "max_query_chars": 1000,
+   "profile": "bridgebot"
+  },
+  "score_semantics": {
+   "bm25": "Tantivy BM25, >= 0, unbounded, not comparable across queries",
+   "similarity": "cosine similarity 1 - distance in VS-1 (observed 0.40-0.95)",
+   "rrf": "sum of 1/(60+rank), <= 2/61",
+   "hybrid": "rrf x (1 + 0.1 x priority), <= ~0.0393",
+   "rank": "1-based position",
+   "confidence": "not provided: no score is a calibrated probability"
+  },
+  "meta": {
+   "request_id": "9df5d3f7a9b94a1d8f6ba906db0ff4b1",
+   "took_ms": 0.3,
+   "api_version": "1.0.0"
+  }
+ },
+ "getLogicalSchema": {
+  "data": {
+   "entities": {
+    "entry": {
+     "table": "knowledge_sources_index",
+     "key": "entry_id (id, UUID text)",
+     "fields": {
+      "entry_id": "text",
+      "instance_id": "text (workspace / tenant key)",
+      "type": "faq | tech_note | url | document (no CHECK constraint)",
+      "kind": "derived: ticket_solution when a faq/url row matches BridgeBot's Zendesk rule, else type",
+      "data_class": "derived server-side: public_web | org_faq | internal_tech_note | uploaded_document | customer_ticket_solution | unclassified",
+      "title": "text",
+      "content": "full extracted text",
+      "tags": "text[]",
+      "priority": "int (0 normal, 1 medium, 2 high)",
+      "is_active": "bool",
+      "category": "text ('' = uncategorised -> null)",
+      "url": "text|null",
+      "canonical_url": "text|null",
+      "filename": "text|null (uploaded documents)",
+      "import_key": "text|null (export-file group_id)",
+      "created_at": "ISO-8601 text (ingestion time)",
+      "updated_at": "ISO-8601 text|null"
+     }
+    },
+    "chunk": {
+     "table": "knowledge_chunks",
+     "key": "chunk_id ('<entry_id>:<part>')",
+     "fields": {
+      "chunk_id": "text",
+      "entry_id": "source_id -> entry (FK, ON DELETE CASCADE)",
+      "part": "int, 1-based",
+      "parts": "int, total parts",
+      "title": "denormalised entry title",
+      "content": "~900-char window, 150-char overlap, verbatim slice of entry text",
+      "source_fingerprint": "sha256(chunker_version 0x1F instance_id 0x1F title 0x1F content)",
+      "embedding": "vector(384) VS-1, L2-normalised, of 'title\\n\\npart'",
+      "embed_model": "BAAI/bge-small-en-v1.5 | null"
+     }
+    }
+   },
+   "relationships": [
+    {
+     "from": "chunk.entry_id",
+     "to": "entry.entry_id",
+     "cardinality": "N:1",
+     "enforced": "foreign key"
+    },
+    {
+     "from": "chunk.instance_id",
+     "to": "entry.instance_id",
+     "cardinality": "denormalised copy",
+     "enforced": "application"
+    }
+   ],
+   "not_available": [
+    "document versions/history",
+    "passage character offsets / anchors"
+   ]
+  },
+  "data_classes": {
+   "kb.read": [
+    "public_web",
+    "org_faq"
+   ],
+   "kb.internal": [
+    "internal_tech_note",
+    "uploaded_document"
+   ],
+   "kb.restricted": [
+    "customer_ticket_solution"
+   ]
+  },
+  "meta": {
+   "request_id": "ff5eae66f38041579558d7355954975b",
+   "took_ms": 0.2,
+   "api_version": "1.0.0"
+  }
+ },
+ "getStats": {
+  "data": {
+   "totals": {
+    "entries": 201,
+    "active_entries": 201,
+    "chars": 1890098,
+    "parts": 2709,
+    "embedded_parts": 2709,
+    "workspaces": 1,
+    "categories": 7,
+    "domains": 5
+   },
+   "by_kind": [
+    {
+     "kind": "url",
+     "data_class": "public_web",
+     "entries": 168,
+     "active": 168,
+     "chars": 1875935
+    },
+    {
+     "kind": "faq",
+     "data_class": "org_faq",
+     "entries": 33,
+     "active": 33,
+     "chars": 14163
+    }
+   ]
+  },
+  "meta": {
+   "request_id": "7d185218630d48dda0e90e92f7ef0e3b",
+   "took_ms": 18.6,
+   "api_version": "1.0.0"
+  }
+ },
+ "getCoverage": {
+  "data": {
+   "by_category": [
+    {
+     "category": "CIPS",
+     "entries": 55,
+     "parts": 1333,
+     "embedded_parts": 1333
+    },
+    {
+     "category": "Cardano Wiki",
+     "entries": 51,
+     "parts": 542,
+     "embedded_parts": 542
+    }
+   ],
+   "field_coverage": {
+    "entries": 201,
+    "with_url": 168,
+    "with_category": 165,
+    "with_tags": 0,
+    "with_updated_at": 168,
+    "with_created_at": 201,
+    "with_import_key": 168,
+    "with_filename": 0,
+    "with_parts": 201
+   }
+  },
+  "meta": {
+   "request_id": "eaed7b27ede348e5896a69d9c8011857",
+   "took_ms": 7.0,
+   "api_version": "1.0.0"
+  }
+ },
+ "getQuality": {
+  "data": {
+   "embeddings": {
+    "missing": 0,
+    "other_model": 0,
+    "total": 2709
+   },
+   "incomplete_groups": [],
+   "stale_entries": 0,
+   "entries_without_parts": 0,
+   "duplicates": [
+    {
+     "level": "entries",
+     "duplicate_groups": 0
+    },
+    {
+     "level": "parts",
+     "duplicate_groups": 20
+    }
+   ],
+   "duplicate_canonical_urls": [
+    {
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/start-building/ai-assisted-development",
+     "n": 2,
+     "entry_ids": [
+      "48d12627-ccf1-40a1-9864-7ad801e78c03",
+      "b3d045f8-d4f2-4798-ac25-753d5da7b559"
+     ],
+     "categories": [
+      "Staking",
+      "Start Building"
+     ]
+    },
+    {
+     "canonical_url": "https://developers.cardano.org/docs/developers/curriculum/start-building/networks-and-test-ada",
+     "n": 2,
+     "entry_ids": [
+      "8f3dc851-e306-4632-8b9c-1d5a8060aa43",
+      "8fd9dabf-bd1b-4ee6-a967-163c32859942"
+     ],
+     "categories": [
+      "Start Building",
+      "Staking"
+     ]
+    }
+   ],
+   "near_duplicates": [
+    {
+     "source_id": "48d12627-ccf1-40a1-9864-7ad801e78c03",
+     "title": "Cardano Dev Skills | Cardano Developer Portal",
+     "near_source_id": "b3d045f8-d4f2-4798-ac25-753d5da7b559",
+     "near_title": "Cardano Dev Skills | Cardano Developer Portal",
+     "similarity": 0.9993102548456121
+    },
+    {
+     "source_id": "b3d045f8-d4f2-4798-ac25-753d5da7b559",
+     "title": "Cardano Dev Skills | Cardano Developer Portal",
+     "near_source_id": "48d12627-ccf1-40a1-9864-7ad801e78c03",
+     "near_title": "Cardano Dev Skills | Cardano Developer Portal",
+     "similarity": 0.9993102548456121
+    }
+   ],
+   "not_measured": [
+    "retrieval relevance (no validated judgments)",
+    "source authority"
+   ]
+  },
+  "meta": {
+   "request_id": "ae2922a8ceb64d2daf16235120d66cfa",
+   "took_ms": 144.9,
+   "api_version": "1.0.0"
+  }
+ },
+ "health": {
+  "status": "ok",
+  "service": "cardano-kb-api",
+  "version": "1.0.0"
+ },
+ "readiness": {
+  "status": "ready",
+  "checks": {
+   "database": true,
+   "pg_search": true,
+   "pgvector": true,
+   "bm25_index": true,
+   "hnsw_index": true,
+   "embedder_loaded": true
+  },
+  "notes": []
+ },
+ "version": {
+  "service": "cardano-kb-api",
+  "api_version": "1.0.0",
+  "openapi": "3.1.0",
+  "embedding": {
+   "model": "BAAI/bge-small-en-v1.5",
+   "runtime": "fastembed 0.9.1",
+   "vector_space": "VS-1",
+   "dimensions": 384
+  },
+  "database": {
+   "postgres": "PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5)",
+   "pg_search": "0.27.0",
+   "pgvector": "0.8.7"
+  }
+ }
+}

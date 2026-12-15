@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardano-kb-api"
+version = "1.0.0"
+description = "Standalone read-only REST/OpenAPI 3.1 API over the existing Cardano knowledge ParadeDB database"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.141.1",
+    "starlette==1.10.0",
+    "uvicorn[standard]==0.25.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "asyncpg==0.32.0",
+    "fastembed==0.9.1",
+    "prometheus-client==0.26.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "pytest-asyncio==1.4.0", "httpx==0.28.1", "numpy"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["data/*.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+addopts = "-q"

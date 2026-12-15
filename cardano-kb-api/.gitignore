@@ -1,0 +1,36 @@
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+api_keys*.json
+# confidential handover content and fixtures (keep at an authorised local path, never in git)
+handover/
+kb-handover/
+test_fixture/
+*.sql.gz
+test_fixture.sql
+query_vectors.json
+RETRIEVAL_PARITY_FIXTURES.json
+# local model caches
+.cache/
+.model_cache/
+models/
+# python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+# temporary dev files
+*.log
+!reports/logs/*.log
+tmp/
+.DS_Store

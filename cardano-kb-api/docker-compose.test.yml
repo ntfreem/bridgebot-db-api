@@ -1,0 +1,50 @@
+# Development / test stack: an ISOLATED ParadeDB with the development fixture, the API, and the test runner.
+# The fixture is NOT in this repository. Point KB_FIXTURE_DIR at the authorised local copy of
+# cardano-kb-api-development-handover/test_fixture.
+#
+#   export KB_FIXTURE_DIR=/secure/path/cardano-kb-api-development-handover/test_fixture
+#   export KB_HANDOVER_DIR=/secure/path/cardano-kb-api-development-handover
+#   docker compose -f docker-compose.test.yml up -d kb-fixture-db
+#   ./scripts/restore_fixture.sh docker
+#   docker compose -f docker-compose.test.yml run --rm tests
+#   docker compose -f docker-compose.test.yml down -v
+services:
+  kb-fixture-db:
+    image: paradedb/paradedb:0.27.0-pg18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${FIXTURE_DB_PASSWORD:-change-me-local-only}
+      POSTGRES_DB: kbfixture
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - ${KB_FIXTURE_DIR:?set KB_FIXTURE_DIR to the authorised fixture folder}:/fixture:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kbfixture"]
+      interval: 2s
+      retries: 60
+
+  cardano-kb-api:
+    build: {context: ., target: base}
+    depends_on:
+      kb-fixture-db: {condition: service_healthy}
+    environment:
+      KB_DATABASE_URL: postgresql://cardano_kb_api:${FIXTURE_RO_PASSWORD:-fixture-ro-local-only}@kb-fixture-db:5432/kbfixture
+      KB_DB_SSL: disable
+      KB_API_KEYS_FILE: /run/secrets/api_keys.json
+    volumes:
+      - ./.secrets/dev_keys.json:/run/secrets/api_keys.json:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  tests:
+    build: {context: ., target: test}
+    depends_on:
+      kb-fixture-db: {condition: service_healthy}
+    environment:
+      KB_TEST_DATABASE_URL: postgresql://cardano_kb_api:${FIXTURE_RO_PASSWORD:-fixture-ro-local-only}@kb-fixture-db:5432/kbfixture
+      KB_HANDOVER_DIR: /handover
+      KB_EMBED_CACHE: /models/fastembed
+    volumes:
+      - ${KB_HANDOVER_DIR:?set KB_HANDOVER_DIR}:/handover:ro

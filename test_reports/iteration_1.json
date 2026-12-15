@@ -1,0 +1,35 @@
+{
+  "summary": "Backend-only test of cardano-kb-api through the preview URL /api. Wrote a 67-case pytest regression suite (/app/backend/tests/test_cardano_kb_api.py) and all 67 pass. It covers ops/docs/openapi (41 operations, OpenAPI 3.1, servers=/api, Swagger points at /api/openapi.json), 401 problem+json on 26 GET routes and 6 POST routes with no key or a bad key, Bearer auth, scopes and data classes (all 5 syn- records return 404 for devread and 200 for devfull, devinternal sees tech notes but not tickets, batch puts hidden ids in missing, tech-notes list is empty for devread, stats are 207/2715 for devfull and 201 for devread, export needs kb.export, metrics needs kb.admin), workspace isolation (devother sees 0; an instance_id that is not granted returns 403), entry filters/sort/cursor pagination (207 unique ids over 3 pages), fields, parts/reconstruct (45 parts, complete=true), chunks (384-d embedding), batch, faqs (33), cips/30|0030|CIP-30, every search method plus the dedicated endpoints, the hybrid score formula, vector 422s (383 dims, zero vector, VS-2), batch search, 422 validation, 413 on bodies over 16KB (both content-length and chunked), similar/related excluding the anchor, provenance (inherited_from_entry), discovery (66 capabilities) and export jsonl/csv/bridgebot_v1 with X-Next-Cursor paging (207 rows in total). A separate fuzz run sent tantivy operator, injection, unicode and LIKE-wildcard queries to all 7 methods: all returned 200 except NUL bytes, which return a clean 400. A rate-limit burst of 330 requests on devnoread gave 22 429 responses with Retry-After: 1. The repo's own suite also passes (49/49). No SQL or DSN leaks were found in any error.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /v1/cips/{number}", "issue": "A number with more than 5 digits (e.g. 999999) returns 400 'CIP number must be numeric', which is misleading because the value is numeric. Say it is too long or out of range."},
+      {"endpoint": "GET /v1/entries?limit=101, GET /v1/export?limit=100000 (deps.check_limit)", "issue": "A limit query parameter above the maximum returns 413 limit-exceeded. 413 means 'Payload Too Large', which is semantically wrong for a query parameter. 400 or 422 would be more conventional (check that the API_GUIDE contract agrees)."},
+      {"endpoint": "POST /v1/search (phrase/identifier/exact with a \\u0000 query)", "issue": "Returns 400 with detail 'A filter value could not be applied to the stored data.' (asyncpg CharacterNotInRepertoireError). This is safe, but the message is misleading: the problem is the query text, not a filter. Consider rejecting NUL characters at validation time (422)."},
+      {"endpoint": "any ?instance_id= (empty string)", "issue": "An empty instance_id returns 403 'not granted' instead of being treated as absent or failing validation with 422. Cosmetic."},
+      {"endpoint": "middleware request_context (chunked-body 413 path)", "issue": "The 413 returned when there is no content-length does not set the X-Request-Id header itself (the content-length path does). The preview response still had x-request-id, apparently added by another layer. Make the two paths consistent."},
+      {"endpoint": "GET /v1/entries?type=bogus / kind=bogus", "issue": "Unknown enum values silently return an empty list instead of 422. Acceptable, but inconsistent with /v1/chunks?sort=bogus (422) and /v1/entries?sort=bogus (400)."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_cardano_kb_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: improve the error message for /v1/cips/{number} when the number is too long",
+    "Optional: decide whether a limit above the maximum should return 413 or 400/422, and make it match the API_GUIDE",
+    "Optional: reject NUL bytes in queries with a clear validation error",
+    "Optional: set X-Request-Id on the chunked-body 413 path"
+  ],
+  "critical_code_review_comments": [
+    "Status-code conventions are mixed: unknown sort returns 400 on /entries but 422 on /chunks (a regex pattern in one place, an InvalidRequest in the other).",
+    "In the export cursor parsing, `assert len(after) == 2` is stripped under python -O, so a malformed cursor would then fail differently. Use an explicit check.",
+    "TokenBucketLimiter is in-process (documented). Its bucket dict grows per key_id without bound, which is fine because key ids come only from the key store.",
+    "In resources.py, the helper names present_offset/deps_cursor are thin wrappers with misleading names. This is cosmetic."
+  ],
+  "updated_files": ["/app/backend/tests/test_cardano_kb_api.py"],
+  "success_rate": {"backend": "100% (67/67 preview tests; 49/49 repo tests)", "frontend": "N/A (no UI by design)"},
+  "test_credentials": "Used /app/memory/test_credentials.md and the raw keys in /app/cardano-kb-api/.secrets/dev_raw_keys.txt (devread, devinternal, devfull, devnoread, devother)",
+  "seed_data_creation": "None. The API is read-only and no data was written.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python3 -m pytest tests/test_cardano_kb_api.py -p no:cacheprovider. The suite reads the base URL from /app/frontend/.env and the keys from .secrets. Note that type=faq returns 36 rows for devfull (33 FAQs + 3 ticket solutions stored as type faq) and 33 for devread; kind=faq gives 33. The rate limit was exercised with the devnoread key only. /app/cardano-kb-api code changes need `supervisorctl restart backend`."
+}

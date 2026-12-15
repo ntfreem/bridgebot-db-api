@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+.secrets
+.cache
+.model_cache
+__pycache__
+.pytest_cache
+reports
+docs
+*.log
+handover
+kb-handover
+test_fixture

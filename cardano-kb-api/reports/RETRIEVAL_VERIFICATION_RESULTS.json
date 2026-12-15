@@ -1,0 +1,2805 @@
+{
+ "summary": {
+  "vs_reference_implementation": {
+   "bm25": {
+    "exact_order": 62,
+    "equal_within_ties": 62,
+    "top10_exact": 62,
+    "cases": 62
+   },
+   "vector": {
+    "exact_order": 62,
+    "equal_within_ties": 62,
+    "top10_exact": 62,
+    "cases": 62
+   },
+   "hybrid": {
+    "exact_order": 62,
+    "equal_within_ties": 62,
+    "top10_exact": 62,
+    "cases": 62
+   }
+  },
+  "vs_production_fixture_expected": {
+   "bm25": {
+    "mean_overlap_at_10": 0.954,
+    "exact_order_cases": 22,
+    "cases_with_expected": 59
+   },
+   "vector": {
+    "mean_overlap_at_10": 0.964,
+    "exact_order_cases": 46,
+    "cases_with_expected": 61
+   },
+   "hybrid": {
+    "mean_overlap_at_10": 0.94,
+    "exact_order_cases": 22,
+    "cases_with_expected": 62
+   }
+  },
+  "embedding_compatibility": {
+   "min_cosine": 0.999981,
+   "mean_cosine": 0.999992,
+   "queries": 62
+  },
+  "vector_similarity_max_abs_diff_vs_production": 0.00073,
+  "direct_vector_equals_semantic_cases": 14,
+  "direct_vector_top10_equals_semantic_cases": 52,
+  "api_latency_ms": {
+   "bm25": {
+    "p50": 10.2,
+    "p95": 87.2,
+    "max": 93.6,
+    "n": 62
+   },
+   "semantic": {
+    "p50": 20.0,
+    "p95": 101.2,
+    "max": 177.0,
+    "n": 62
+   },
+   "vector": {
+    "p50": 7.0,
+    "p95": 80.8,
+    "max": 82.4,
+    "n": 62
+   },
+   "hybrid": {
+    "p50": 86.6,
+    "p95": 98.8,
+    "max": 118.7,
+    "n": 62
+   }
+  }
+ },
+ "cases": [
+  {
+   "qid": "Q01",
+   "query": "CIP-30",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 7,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00026,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 71,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q02",
+   "query": "CIP-0019",
+   "embedding_cosine_vs_reference_vector": 0.999987,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00017,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 69,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q03",
+   "query": "CIP-1694",
+   "embedding_cosine_vs_reference_vector": 0.999981,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00028,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 79,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q04",
+   "query": "govActionDeposit",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 4,
+    "n_ref": 4,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 4,
+    "expected_n": 4,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00035,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q05",
+   "query": "serialiseData",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 4,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00044,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 70,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q06",
+   "query": "TxBodyContent",
+   "embedding_cosine_vs_reference_vector": 0.999989,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 18,
+    "n_ref": 18,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00015,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 49,
+    "n_ref": 49,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q07",
+   "query": "--testnet-magic",
+   "embedding_cosine_vs_reference_vector": 0.999989,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00068,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 68,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 7,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q08",
+   "query": "stake_vkey",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00021,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 69,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q09",
+   "query": "What is a DRep?",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00048,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 50,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q10",
+   "query": "Bech32 address prefixes",
+   "embedding_cosine_vs_reference_vector": 0.999994,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.0002,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 50,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q11",
+   "query": "eUTXO model explained",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00022,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 65,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q12",
+   "query": "Plutus V3",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00023,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 73,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q13",
+   "query": "KES period",
+   "embedding_cosine_vs_reference_vector": 0.999986,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00051,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 64,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q14",
+   "query": "inline datums",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00036,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 58,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q15",
+   "query": "reference scripts",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00032,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 58,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q16",
+   "query": "reference inputs",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00024,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 49,
+    "n_ref": 49,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q17",
+   "query": "collateral output",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00016,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 58,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q18",
+   "query": "asset fingerprint",
+   "embedding_cosine_vs_reference_vector": 0.999994,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00022,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 58,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q19",
+   "query": "coin selection algorithm",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00021,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 45,
+    "n_ref": 45,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q20",
+   "query": "message signing",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00047,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 49,
+    "n_ref": 49,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q21",
+   "query": "How does Ouroboros consensus work?",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00038,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 54,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q22",
+   "query": "how do stake pool rewards relate to pledge",
+   "embedding_cosine_vs_reference_vector": 0.999994,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00021,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 51,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q23",
+   "query": "why are transactions deterministic on Cardano",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00038,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 69,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q24",
+   "query": "what is a blockchain",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00019,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 60,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q25",
+   "query": "how to secure a stake pool server",
+   "embedding_cosine_vs_reference_vector": 0.999995,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.0002,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 72,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 7,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q26",
+   "query": "how do I mint an NFT",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00038,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 52,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q27",
+   "query": "build and sign a transaction with cardano-cli",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00024,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 64,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q28",
+   "query": "write a validator in Aiken",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00018,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 57,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q29",
+   "query": "register a stake pool certificate",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00034,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 64,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q30",
+   "query": "query the chain tip",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00048,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 62,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q31",
+   "query": "connect a dApp to a wallet browser extension",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00016,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 53,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q32",
+   "query": "token metadata registry submission",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00023,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 60,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q33",
+   "query": "run cardano-node relay topology",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00018,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 51,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q34",
+   "query": "install cardano-node from source",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00026,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 62,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q35",
+   "query": "test validators locally",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00028,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 59,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q36",
+   "query": "How do I complete a manual claim?",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00015,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 68,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q37",
+   "query": "what is thawing",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 2,
+    "n_ref": 2,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 2,
+    "expected_n": 2,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 37,
+    "n_ref": 37,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00019,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 37,
+    "n_ref": 37,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q38",
+   "query": "can someone else redeem my tokens for me",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00017,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 67,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q39",
+   "query": "which wallets are supported for claiming",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00036,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 66,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q40",
+   "query": "what happens to unclaimed NIGHT",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00028,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 60,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q41",
+   "query": "do I pay transaction fees to redeem NIGHT",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00018,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 68,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q42",
+   "query": "what is the Lost-and-Found phase",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00044,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 69,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q43",
+   "query": "cardano-cli transaction build --tx-in --change-address",
+   "embedding_cosine_vs_reference_vector": 0.999994,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00011,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 63,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q44",
+   "query": "validator datum redeemer context Aiken code",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.0003,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 53,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q45",
+   "query": "GET accounts endpoint stake address API",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00036,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 57,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q46",
+   "query": "cardano-cli query utxo --address",
+   "embedding_cosine_vs_reference_vector": 0.999994,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.0002,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 73,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q47",
+   "query": "differences between Alonzo and Babbage protocol parameters",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00011,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 56,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q48",
+   "query": "catalyst registration metadata format",
+   "embedding_cosine_vs_reference_vector": 0.999994,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00016,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 42,
+    "n_ref": 42,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q49",
+   "query": "stake pool metadata extended",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00025,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 56,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q50",
+   "query": "keys",
+   "embedding_cosine_vs_reference_vector": 0.999988,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00043,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 76,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q51",
+   "query": "pool",
+   "embedding_cosine_vs_reference_vector": 0.999989,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00043,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 72,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q52",
+   "query": "redeem",
+   "embedding_cosine_vs_reference_vector": 0.999988,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 15,
+    "n_ref": 15,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 8,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00017,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 52,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q53",
+   "query": "metadata",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00012,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 58,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q54",
+   "query": "best pizza recipe in Naples",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 0,
+    "n_ref": 0,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 1,
+    "n_ref": 1,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 1,
+    "expected_n": 2,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 8e-05,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 1,
+    "n_ref": 1,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 1,
+    "expected_n": 2,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q55",
+   "query": "how do I bake sourdough bread",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 2,
+    "n_ref": 2,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 2,
+    "expected_n": 2,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00026,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 42,
+    "n_ref": 42,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q56",
+   "query": "Solana validator hardware requirements",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 7,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00034,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 74,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 6,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q57",
+   "query": "weather tomorrow in Dublin",
+   "embedding_cosine_vs_reference_vector": 0.999991,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 1,
+    "n_ref": 1,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 1,
+    "expected_n": 1,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 0,
+    "n_ref": 0,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": null,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 1,
+    "n_ref": 1,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 1,
+    "expected_n": 1,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q58",
+   "query": "Shelley era protocol parameters",
+   "embedding_cosine_vs_reference_vector": 0.999993,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00023,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 49,
+    "n_ref": 49,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 9,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q59",
+   "query": "Byron genesis file",
+   "embedding_cosine_vs_reference_vector": 0.999992,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00034,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 56,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q60",
+   "query": "architecture decision record CLI output",
+   "embedding_cosine_vs_reference_vector": 0.99999,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00047,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 50,
+    "n_ref": 65,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 10,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  },
+  {
+   "qid": "Q61",
+   "query": "hello",
+   "embedding_cosine_vs_reference_vector": 0.999985,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 0,
+    "n_ref": 0,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 5,
+    "n_ref": 5,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 5,
+    "expected_n": 5,
+    "exact_order": true
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00015,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 5,
+    "n_ref": 5,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 5,
+    "expected_n": 5,
+    "exact_order": true
+   },
+   "direct_vector_equals_semantic": true,
+   "direct_vector_top10_equals_semantic": true
+  },
+  {
+   "qid": "Q62",
+   "query": "what is the",
+   "embedding_cosine_vs_reference_vector": 0.999989,
+   "bm25_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 0,
+    "n_ref": 0,
+    "top10_exact": true
+   },
+   "bm25_vs_production_fixture_expected": {
+    "overlap_at_10": 0,
+    "expected_n": 0,
+    "exact_order": true
+   },
+   "vector_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "vector_vs_production_fixture_expected": {
+    "overlap_at_10": 5,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "vector_similarity_max_abs_diff_vs_production": 0.00073,
+   "hybrid_vs_reference": {
+    "exact_order": true,
+    "equal_within_ties": true,
+    "n_api": 40,
+    "n_ref": 40,
+    "top10_exact": true
+   },
+   "hybrid_vs_production_fixture_expected": {
+    "overlap_at_10": 6,
+    "expected_n": 10,
+    "exact_order": false
+   },
+   "direct_vector_equals_semantic": false,
+   "direct_vector_top10_equals_semantic": false
+  }
+ ]
+}

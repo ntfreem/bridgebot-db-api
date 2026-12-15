@@ -1,0 +1,73 @@
+{
+ "vs_reference_implementation": {
+  "bm25": {
+   "exact_order": 62,
+   "equal_within_ties": 62,
+   "top10_exact": 62,
+   "cases": 62
+  },
+  "vector": {
+   "exact_order": 62,
+   "equal_within_ties": 62,
+   "top10_exact": 62,
+   "cases": 62
+  },
+  "hybrid": {
+   "exact_order": 62,
+   "equal_within_ties": 62,
+   "top10_exact": 62,
+   "cases": 62
+  }
+ },
+ "vs_production_fixture_expected": {
+  "bm25": {
+   "mean_overlap_at_10": 0.954,
+   "exact_order_cases": 22,
+   "cases_with_expected": 59
+  },
+  "vector": {
+   "mean_overlap_at_10": 0.964,
+   "exact_order_cases": 46,
+   "cases_with_expected": 61
+  },
+  "hybrid": {
+   "mean_overlap_at_10": 0.94,
+   "exact_order_cases": 22,
+   "cases_with_expected": 62
+  }
+ },
+ "embedding_compatibility": {
+  "min_cosine": 0.999981,
+  "mean_cosine": 0.999992,
+  "queries": 62
+ },
+ "vector_similarity_max_abs_diff_vs_production": 0.00073,
+ "direct_vector_equals_semantic_cases": 14,
+ "direct_vector_top10_equals_semantic_cases": 52,
+ "api_latency_ms": {
+  "bm25": {
+   "p50": 10.2,
+   "p95": 87.2,
+   "max": 93.6,
+   "n": 62
+  },
+  "semantic": {
+   "p50": 20.0,
+   "p95": 101.2,
+   "max": 177.0,
+   "n": 62
+  },
+  "vector": {
+   "p50": 7.0,
+   "p95": 80.8,
+   "max": 82.4,
+   "n": 62
+  },
+  "hybrid": {
+   "p50": 86.6,
+   "p95": 98.8,
+   "max": 118.7,
+   "n": 62
+  }
+ }
+}

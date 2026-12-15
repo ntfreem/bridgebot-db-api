@@ -1,0 +1,27 @@
+# Production-style deployment: the API only. It connects to the EXISTING ParadeDB database (no second database).
+# Usage: cp .env.example .env  (fill in placeholders)  &&  docker compose up -d --build
+services:
+  cardano-kb-api:
+    build:
+      context: .
+      target: base
+    image: cardano-kb-api:1.0.0
+    env_file: .env
+    environment:
+      KB_EMBED_LOCAL_FILES_ONLY: "true"
+    ports:
+      - "127.0.0.1:${KB_API_PORT:-8080}:8080"
+    volumes:
+      - ${KB_API_KEYS_HOST_FILE:-./.secrets/api_keys.json}:/run/secrets/api_keys.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    stop_grace_period: 25s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1g
