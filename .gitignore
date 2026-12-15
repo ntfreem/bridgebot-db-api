@@ -92,3 +92,9 @@ mobile/.metro-cache/
 /handover/
 /.model_cache/
 *.sql.gz
+.env
+.env.*
+*.env
+credentials.json
+*.key
+.credentials
