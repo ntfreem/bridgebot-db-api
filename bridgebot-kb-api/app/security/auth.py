@@ -3,6 +3,8 @@ import hashlib
 import hmac
 import json
 import logging
+
+import asyncpg
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,7 +13,7 @@ from fastapi import Depends, Query, Request
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 
 from app.core.config import get_settings
-from app.core.errors import Forbidden, RateLimited, Unauthenticated
+from app.core.errors import DatabaseUnavailable, Forbidden, RateLimited, Unauthenticated
 from app.core.metrics import RATE_LIMITED
 from app.security.access import ALL_SCOPES, classes_for_scopes
 
@@ -109,12 +111,46 @@ def current_keys(state) -> dict[str, KeyRecord]:
     return state.api_keys
 
 
-def authenticate(request: Request, raw: str | None) -> Principal:
+# Workspace keys issued by BridgeBot (spec 063) live in this table of the knowledge database.
+DB_KEY_SQL = """SELECT key_id, key_sha256, scopes, instance_ids, expires_at, disabled
+                FROM kb_api_keys WHERE key_id = $1"""
+
+
+async def lookup_db_key(state, key_id: str) -> KeyRecord | None:
+    """Find a workspace key in kb_api_keys. Read on every request, so new, rotated and revoked keys apply at once.
+    A missing table or privilege means only file keys work (readiness reports it); an unreachable database is a 503."""
+    db = getattr(state, "db", None)
+    if db is None:
+        return None
+    pool = await db._ensure_pool()
+    try:
+        async with pool.acquire(timeout=db.settings.db_connect_timeout_s) as conn:
+            async with conn.transaction(readonly=True):
+                row = await conn.fetchrow(DB_KEY_SQL, key_id)
+    except (asyncpg.UndefinedTableError, asyncpg.InsufficientPrivilegeError) as exc:
+        state.db_keys_error = type(exc).__name__
+        return None
+    except (asyncpg.PostgresError, asyncpg.InterfaceError, OSError, TimeoutError) as exc:
+        log.warning("key lookup failed", extra={"error_class": type(exc).__name__})
+        raise DatabaseUnavailable("The knowledge database is not reachable.") from None
+    state.db_keys_error = None
+    if row is None:
+        return None
+    scopes = frozenset(row["scopes"] or ()) & set(ALL_SCOPES)  # unknown scopes are never granted
+    if not row["instance_ids"]:
+        return None
+    return KeyRecord(key_id=row["key_id"], key_sha256=(row["key_sha256"] or "").lower(), scopes=scopes,
+                     instance_ids=tuple(row["instance_ids"]), expires_at=row["expires_at"], disabled=bool(row["disabled"]))
+
+
+async def authenticate(request: Request, raw: str | None) -> Principal:
     if not raw:
         raise Unauthenticated("Provide an API key in the X-API-Key header or as a Bearer token.")
     keys = current_keys(request.app.state)
     key_id = parse_key_id(raw)
     rec = keys.get(key_id) if key_id else None
+    if rec is None and key_id:
+        rec = await lookup_db_key(request.app.state, key_id)
     # Constant-time comparison; also compare against a dummy hash when the id is unknown.
     expected = rec.key_sha256 if rec else "0" * 64
     if not hmac.compare_digest(hash_key(raw), expected) or rec is None:
@@ -135,7 +171,7 @@ async def get_principal(
     api_key: str | None = Depends(api_key_header),
     token: HTTPAuthorizationCredentials | None = Depends(bearer),
 ) -> Principal:
-    return authenticate(request, api_key or (token.credentials if token else None))
+    return await authenticate(request, api_key or (token.credentials if token else None))
 
 
 def require(scope: str):

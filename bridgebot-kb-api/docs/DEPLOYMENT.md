@@ -26,6 +26,12 @@ changes; if a new version fails to load, the previous keys stay in force and an 
 file, then rename). Rotate by adding a new key, distributing it, then removing/disabling the old record (`"disabled": true`).
 `KB_API_KEYS_JSON` is read only at startup.
 
+**Workspace keys from BridgeBot (spec 063).** BridgeBot issues a key for each workspace and stores its hash in the
+`kb_api_keys` table of the knowledge database. The API looks a key up there when it isn't in the key file, on every request,
+so keys created, replaced or revoked in BridgeBot apply at once. Grant the read-only role access once BridgeBot has created
+the table: `GRANT SELECT ON public.kb_api_keys TO bridgebot_kb_api;` (also in `sql/read_only_role.sql`). Until then,
+`/v1/ready` notes that only key-file keys work.
+
 ## 3. Configuration
 All settings are environment variables with prefix `KB_` (see `.env.example`). `KB_DATABASE_URL` is required (no default).
 Retrieval defaults (`KB_MIN_SIMILARITY=0.52`, `KB_SEARCH_CANDIDATES=40`, `KB_RRF_K=60`) reproduce BridgeBot; do not change them unless

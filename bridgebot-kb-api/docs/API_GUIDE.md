@@ -4,7 +4,8 @@ Base path: `/v1`. JSON over HTTPS. Interactive docs: `/docs` (Swagger UI, use **
 
 ## Authentication and authorisation
 Send `X-API-Key: bbkb_<key_id>_<secret>` (or `Authorization: Bearer bbkb_...`). Keys are stored server-side only as SHA-256 hashes
-(`scripts/generate_api_key.py`), can expire (`expires_at`) or be disabled, and are bound to one or more workspaces (`instance_id`).
+(`scripts/generate_api_key.py`, or issued per workspace in BridgeBot under API Keys), can expire (`expires_at`) or be disabled, and
+are bound to one or more workspaces (`instance_id`).
 
 | Scope | Grants |
 |---|---|
