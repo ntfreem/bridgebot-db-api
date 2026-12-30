@@ -28,8 +28,10 @@ async def ready(request: Request):
         "embedder_loaded": emb.loaded,
     }
     ok = all(v for k, v in checks.items() if k != "embedder_loaded")
-    body = {"status": "ready" if ok and emb.loaded else ("degraded" if ok else "not_ready"), "checks": checks,
-            "notes": [] if emb.loaded else ["Embedder not loaded: semantic/vector-from-text unavailable; hybrid degrades to BM25."]}
+    notes = [] if emb.loaded else ["Embedder not loaded: semantic/vector-from-text unavailable; hybrid degrades to BM25."]
+    if not db.get("workspace_keys", False):
+        notes.append("Workspace keys (kb_api_keys) not readable: only keys from the key file work.")
+    body = {"status": "ready" if ok and emb.loaded else ("degraded" if ok else "not_ready"), "checks": checks, "notes": notes}
     return JSONResponse(body, status_code=200 if ok else 503)
 
 

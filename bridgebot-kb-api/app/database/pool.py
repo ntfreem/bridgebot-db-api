@@ -115,6 +115,9 @@ class Database:
                        WHERE c.relname IN ('knowledge_chunks_bm25_idx','knowledge_chunks_embedding_idx')"""
                 ):
                     out["indexes"][r["relname"]] = r["ok"]
+                out["workspace_keys"] = bool(await conn.fetchval(
+                    "SELECT CASE WHEN to_regclass('public.kb_api_keys') IS NULL THEN false "
+                    "ELSE has_table_privilege('public.kb_api_keys', 'SELECT') END"))
         except ApiError as exc:
             out["error"] = exc.type
         return out

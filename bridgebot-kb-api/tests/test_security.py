@@ -264,3 +264,45 @@ async def test_key_prefixes():
     assert parse_key_id("ckb_local1_secret") == "local1"
     assert parse_key_id("xkb_local1_secret") is None
     assert parse_key_id("bbkb__secret") is None
+
+
+async def test_workspace_keys_from_table(client):
+    """Spec 063: keys BridgeBot writes to kb_api_keys work at once, see only their workspace, and stop when disabled,
+    expired or removed. Needs KB_TEST_ADMIN_DATABASE_URL (a login that can write kb_api_keys) and the table."""
+    import hashlib
+    import os
+    import secrets
+    from datetime import datetime, timezone
+
+    import asyncpg
+
+    dsn = os.environ.get("KB_TEST_ADMIN_DATABASE_URL")
+    if not dsn:
+        pytest.skip("KB_TEST_ADMIN_DATABASE_URL not set")
+    conn = await asyncpg.connect(dsn)
+    try:
+        if not await conn.fetchval("SELECT to_regclass('public.kb_api_keys') IS NOT NULL"):
+            pytest.skip("kb_api_keys table not present (BridgeBot creates it)")
+        raw = {n: f"bbkb_t063{n}_{secrets.token_urlsafe(24)}" for n in ("good", "off", "old", "gone")}
+        rows = {"good": (False, None), "off": (True, None), "old": (False, datetime(2020, 1, 1, tzinfo=timezone.utc)), "gone": (False, None)}
+        for n, (disabled, exp) in rows.items():
+            await conn.execute(
+                "INSERT INTO kb_api_keys (key_id, key_sha256, instance_ids, scopes, name, disabled, expires_at) "
+                "VALUES ($1, $2, $3, $4, 'test', $5, $6)",
+                f"t063{n}", hashlib.sha256(raw[n].encode()).hexdigest(), [FIX], ["kb.read", "kb.internal"], disabled, exp)
+        key = lambda n: {"X-API-Key": raw[n]}  # noqa: E731
+        r = await client.get("/v1/stats", headers=key("good"))
+        same_scopes_file_key = await client.get("/v1/stats", headers=h("internal"))
+        assert r.status_code == 200 and r.json()["data"]["totals"] == same_scopes_file_key.json()["data"]["totals"]
+        assert (await client.get("/v1/entries", params={"instance_id": OTHER}, headers=key("good"))).status_code == 403
+        assert (await client.post("/v1/search", json={"query": "a", "instance_id": OTHER}, headers=key("good"))).status_code == 403
+        assert (await client.get("/v1/stats", headers=key("off"))).status_code == 401
+        assert (await client.get("/v1/stats", headers=key("old"))).status_code == 401
+        assert (await client.get("/v1/stats", headers=key("gone"))).status_code == 200
+        await conn.execute("DELETE FROM kb_api_keys WHERE key_id = 't063gone'")
+        assert (await client.get("/v1/stats", headers=key("gone"))).status_code == 401
+        # A wrong secret for a known key id is still refused.
+        assert (await client.get("/v1/stats", headers={"X-API-Key": "bbkb_t063good_wrong"})).status_code == 401
+    finally:
+        await conn.execute("DELETE FROM kb_api_keys WHERE key_id LIKE 't063%'")
+        await conn.close()
