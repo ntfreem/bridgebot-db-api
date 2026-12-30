@@ -1,14 +1,46 @@
 # bridgebot-kb-api
 
-Standalone, read-only REST API (OpenAPI 3.1) over the **existing** BridgeBot knowledge base (for example, Cardano knowledge) in ParadeDB
-(PostgreSQL 18 + pg_search 0.27 BM25 + pgvector). It exposes the existing entries, parts, provenance, statistics and the existing
-BridgeBot retrieval (BM25, semantic, direct vector, hybrid RRF) without changing the knowledge application or its database.
+**The knowledge base API for BridgeBot.** A read-only REST API that lets other agents and integrations search and read a
+BridgeBot workspace's knowledge base (FAQs, web pages, documents, notes), with each workspace kept separate.
 
-- **Swagger UI** `/docs` · **ReDoc** `/redoc` · **OpenAPI** `/openapi.json` (static copy: `docs/openapi.json`) · **Metrics** `/metrics`
-- 40 versioned operations + 4 standard routes; capability catalogue at `GET /v1/capabilities` (66 capabilities accounted for)
-- Scoped API keys bound to workspaces; restricted knowledge filtered **inside** every candidate query
-- Native build/run is the primary route (`scripts/native/`); Docker is optional
-- Verified on the restored development fixture: 49/49 tests, 42/42 catalogue queries, 62/62 retrieval parity with the reference implementation
+BridgeBot (repo `ican-group/discord-pro`) is a multi-tenant platform for AI support bots. Each workspace has its own
+knowledge base, stored in BridgeBot's ParadeDB database (PostgreSQL + pg_search BM25 + pgvector). BridgeBot's own bot
+reads that database directly. Everything else (GridScan, the ticket agent, MIEA tools, partner integrations) reads it
+through this API:
+
+```
+BridgeBot (web app, Discord bot) ──read/write──► ParadeDB knowledge base ◄──read-only── bridgebot-kb-api ◄──API key── other agents
+       │ issues one key per workspace (API Keys page)        ▲ kb_api_keys table              │
+       └──────────────────────────────────────────────────────┘                                └─ sees only that key's workspace
+```
+
+**What it gives an agent**
+- **Search**, using the same retrieval as BridgeBot's bot: hybrid (BM25 + vector, RRF), BM25, semantic, exact,
+  phrase, code and direct-vector search.
+- **Reading**: entries and their parts, provenance and citations, freshness, categories, tags, sources, statistics,
+  and export.
+- **Separation by workspace**: every query is limited to the workspaces the API key is bound to. Other workspaces'
+  entries are refused (403) or invisible (404). Customer-ticket content needs a separate scope.
+
+**API keys**
+- BridgeBot creates a key for each new workspace, and admins add, replace or revoke keys on BridgeBot's API Keys page.
+  Keys are stored hashed in the `kb_api_keys` table, which this API reads on every request, so changes apply without a
+  restart.
+- Operator keys can also come from a key file or `KB_API_KEYS_JSON` (`scripts/generate_api_key.py`).
+- Send the key as `X-API-Key: bbkb_<key_id>_<secret>`.
+
+**Running it**
+- **With BridgeBot (development):** BridgeBot's `docker-compose.yml` builds this folder from a sibling checkout
+  (`../bridgebot-db-api/bridgebot-kb-api`), creates the read-only database login and serves the API on
+  `127.0.0.1:8090`.
+- **On its own:** see *Build and run natively* below, or `docs/DEPLOYMENT.md`.
+- **Never writes:** the API never changes the knowledge base. It uses a read-only login, inside read-only
+  transactions.
+
+**Reference**
+- Swagger UI `/docs`, ReDoc `/redoc`, OpenAPI `/openapi.json` (static copy: `docs/openapi.json`), Prometheus `/metrics`.
+- 40 versioned operations plus 4 standard routes. The capability catalogue is at `GET /v1/capabilities`.
+- Guides: `docs/API_GUIDE.md` (calling the API) and `docs/DEPLOYMENT.md` (running it).
 
 ## Repository layout
 ```
@@ -53,8 +85,10 @@ KB_HANDOVER_DIR=/authorised/path/cardano-kb-api-development-handover ./scripts/n
 This whole route was verified from scratch in the build environment (`reports/logs/native_route_verification.txt`).
 
 ## Docker (optional)
-`Dockerfile`, `docker-compose.yml` (API only) and `docker-compose.test.yml` (isolated fixture DB + tests) are provided as an optional
-route. They were not built here (no Docker in the build environment).
+For development alongside BridgeBot, use BridgeBot's `docker-compose.yml`, which builds and runs this API next to its
+databases. The compose file here runs the API on its own against an existing database:
+`Dockerfile`, `docker-compose.yml` (API only) and `docker-compose.test.yml` (isolated fixture DB + tests). The `Dockerfile` (target
+`base`) is built and run by BridgeBot's compose file. The two compose files here haven't been verified.
 
 ## Confidential material
 The development fixture and the handover package are **not** part of this repository (see `.gitignore`). Keep them at an authorised
