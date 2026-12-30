@@ -1,5 +1,5 @@
-"""Preview host: mounts the standalone cardano-kb-api (at /app/cardano-kb-api) under /api for the preview URL.
-The API itself is independent of this file; production runs `uvicorn app.main:app` from the cardano-kb-api repository."""
+"""Preview host: mounts the standalone bridgebot-kb-api (at /app/bridgebot-kb-api) under /api for the preview URL.
+The API itself is independent of this file; production runs `uvicorn app.main:app` from the bridgebot-kb-api repository."""
 import os
 import sys
 from contextlib import asynccontextmanager
